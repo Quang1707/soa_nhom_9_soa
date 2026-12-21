@@ -1,0 +1,17 @@
+audit-notification-service-1  | [Audit] Da luu event #1: ENROLLMENT_COMPLETED
+audit-notification-service-1  | [Audit] Da luu event #2: ENROLLMENT_COMPLETED
+audit-notification-service-1  | [Audit] Da luu event #3: ENROLLMENT_COMPLETED
+audit-notification-service-1  | [Audit] Da luu event #4: ENROLLMENT_COMPLETED
+enrollment-service-1          | 2026-12-05T18:24:05.819Z  INFO 1 --- [enrollment-service] [nio-8087-exec-7] c.e.t.enrollmentapp.EnrollmentService    : enrollment=db9823cb-f509-383d-8f7e-d66411124924 stage=seat_reserved
+enrollment-service-1          | 2026-12-05T18:24:06.048Z  INFO 1 --- [enrollment-service] [nio-8087-exec-7] c.e.t.enrollmentapp.EnrollmentService    : enrollment=db9823cb-f509-383d-8f7e-d66411124924 stage=payment_confirmed
+enrollment-service-1          | 2026-12-05T18:24:11.602Z  INFO 1 --- [enrollment-service] [nio-8087-exec-4] c.e.t.enrollmentapp.EnrollmentService    : enrollment=89fa90d8-d7e0-3a30-aee6-0651dfad6239 stage=seat_reserved
+enrollment-service-1          | 2026-12-05T18:24:11.615Z  INFO 1 --- [enrollment-service] [nio-8087-exec-4] c.e.t.enrollmentapp.EnrollmentService    : enrollment=89fa90d8-d7e0-3a30-aee6-0651dfad6239 stage=payment_confirmed
+enrollment-service-1          | 2026-12-05T18:24:19.789Z  WARN 1 --- [enrollment-service] [io-8087-exec-10] c.example.training.common.InternalApi    : provider=PROFILE failure=ResourceAccessException
+enrollment-service-1          | 2026-12-05T18:25:05.878Z  WARN 1 --- [enrollment-service] [nio-8087-exec-9] c.example.training.common.InternalApi    : provider=COURSE failure=ResourceAccessException
+enrollment-service-1          | 2026-12-05T18:25:18.316Z  WARN 1 --- [enrollment-service] [nio-8087-exec-4] c.example.training.common.InternalApi    : provider=CLASS failure=ResourceAccessException
+enrollment-service-1          | 2026-12-05T18:25:30.054Z  INFO 1 --- [enrollment-service] [nio-8087-exec-2] c.e.t.enrollmentapp.EnrollmentService    : enrollment=f8ae0f73-aec1-39b3-a290-c9eaa5fc6101 stage=seat_reserved
+enrollment-service-1          | 2026-12-05T18:25:31.058Z  WARN 1 --- [enrollment-service] [nio-8087-exec-2] c.example.training.common.InternalApi    : provider=PAYMENT failure=ResourceAccessException
+enrollment-service-1          | 2026-12-05T18:25:31.059Z  WARN 1 --- [enrollment-service] [nio-8087-exec-2] c.e.t.enrollmentapp.EnrollmentService    : enrollment=f8ae0f73-aec1-39b3-a290-c9eaa5fc6101 stage=payment_pending reason=PAYMENT_UNAVAILABLE
+enrollment-service-1          | 2026-12-05T18:26:00.734Z  INFO 1 --- [enrollment-service] [nio-8087-exec-7] c.e.t.enrollmentapp.EnrollmentService    : enrollment=f8ae0f73-aec1-39b3-a290-c9eaa5fc6101 stage=payment_confirmed
+enrollment-service-1          | 2026-12-05T18:26:01.538Z  INFO 1 --- [enrollment-service] [nio-8087-exec-8] c.e.t.enrollmentapp.EnrollmentService    : enrollment=055b75b5-60f0-3568-bf7f-97ca8225ce10 stage=seat_reserved
+enrollment-service-1          | 2026-12-05T18:26:01.550Z  INFO 1 --- [enrollment-service] [nio-8087-exec-8] c.e.t.enrollmentapp.EnrollmentService    : enrollment=055b75b5-60f0-3568-bf7f-97ca8225ce10 stage=payment_confirmed

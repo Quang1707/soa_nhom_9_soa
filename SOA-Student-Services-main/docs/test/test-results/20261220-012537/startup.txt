@@ -1,0 +1,554 @@
+ Image th9-10-proof-document-service Building 
+ Image th9-10-proof-payment-service Building 
+ Image th9-10-proof-profile-service-2 Building 
+ Image th9-10-proof-profile-service Building 
+ Image th9-10-proof-frontend Building 
+ Image th9-10-proof-enrollment-service Building 
+ Image th9-10-proof-audit-notification-service Building 
+ Image th9-10-proof-course-service Building 
+ Image th9-10-proof-api-gateway Building 
+ Image th9-10-proof-class-service Building 
+ Image th9-10-proof-discovery-server Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 6.65kB done
+#1 DONE 0.0s
+
+#2 [api-gateway internal] load build definition from Dockerfile
+#2 transferring dockerfile: 564B 0.0s done
+#2 DONE 0.1s
+
+#3 [audit-notification-service internal] load build definition from Dockerfile
+#3 transferring dockerfile: 271B 0.0s done
+#3 DONE 0.1s
+
+#4 [frontend internal] load build definition from Dockerfile
+#4 transferring dockerfile: 231B 0.0s done
+#4 DONE 0.1s
+
+#5 [profile-service-2 internal] load build definition from Dockerfile
+#5 transferring dockerfile: 564B 0.0s done
+#5 DONE 0.1s
+
+#6 [enrollment-service internal] load build definition from Dockerfile
+#6 transferring dockerfile: 524B 0.0s done
+#6 DONE 0.1s
+
+#7 [document-service internal] load build definition from Dockerfile
+#7 transferring dockerfile: 637B 0.0s done
+#7 DONE 0.1s
+
+#8 [course-service internal] load build definition from Dockerfile
+#8 transferring dockerfile: 516B 0.0s done
+#8 DONE 0.1s
+
+#9 [payment-service internal] load build definition from Dockerfile
+#9 transferring dockerfile: 518B 0.0s done
+#9 DONE 0.2s
+
+#10 [class-service internal] load build definition from Dockerfile
+#10 transferring dockerfile: 514B done
+#10 DONE 0.2s
+
+#11 [discovery-server internal] load build definition from Dockerfile
+#11 transferring dockerfile: 564B done
+#11 DONE 0.2s
+
+#12 [class-service internal] load metadata for docker.io/library/maven:3.9.9-eclipse-temurin-17-alpine
+#12 DONE 0.1s
+
+#13 [auth] library/eclipse-temurin:pull token for registry-1.docker.io
+#13 DONE 0.0s
+
+#14 [auth] library/node:pull token for registry-1.docker.io
+#14 DONE 0.0s
+
+#15 [auth] library/nginx:pull token for registry-1.docker.io
+#15 DONE 0.0s
+
+#16 [discovery-server internal] load metadata for docker.io/library/eclipse-temurin:17-jre-alpine
+#16 DONE 1.6s
+
+#17 [enrollment-service internal] load .dockerignore
+#17 transferring context: 66B done
+#17 DONE 0.0s
+
+#18 [api-gateway internal] load .dockerignore
+#18 transferring context: 107B done
+#18 DONE 0.0s
+
+#19 [document-service internal] load .dockerignore
+#19 transferring context: 107B done
+#19 DONE 0.0s
+
+#20 [payment-service internal] load build context
+#20 DONE 0.0s
+
+#21 [discovery-server internal] load .dockerignore
+#21 transferring context: 107B done
+#21 DONE 0.1s
+
+#22 [api-gateway internal] load build context
+#22 DONE 0.0s
+
+#23 [profile-service-2 internal] load .dockerignore
+#23 transferring context: 107B done
+#23 DONE 0.1s
+
+#24 [document-service internal] load build context
+#24 DONE 0.0s
+
+#25 [discovery-server internal] load build context
+#25 DONE 0.0s
+
+#26 [profile-service internal] load build context
+#26 DONE 0.0s
+
+#27 [frontend internal] load metadata for docker.io/library/nginx:alpine
+#27 DONE 1.7s
+
+#28 [profile-service build 1/4] FROM docker.io/library/maven:3.9.9-eclipse-temurin-17-alpine@sha256:c1b318f88ab1bcf7aae3e0fceff4f5890fe6f7c910ead1c538bd5cada01df6c6
+#28 resolve docker.io/library/maven:3.9.9-eclipse-temurin-17-alpine@sha256:c1b318f88ab1bcf7aae3e0fceff4f5890fe6f7c910ead1c538bd5cada01df6c6
+#28 resolve docker.io/library/maven:3.9.9-eclipse-temurin-17-alpine@sha256:c1b318f88ab1bcf7aae3e0fceff4f5890fe6f7c910ead1c538bd5cada01df6c6 0.1s done
+#28 DONE 0.1s
+
+#29 [audit-notification-service internal] load metadata for docker.io/library/node:22-alpine
+#29 DONE 1.7s
+
+#30 [frontend internal] load .dockerignore
+#30 transferring context: 2B done
+#30 DONE 0.0s
+
+#31 [enrollment-service stage-1 1/4] FROM docker.io/library/eclipse-temurin:17-jre-alpine@sha256:2b4113ae80e31f103b284dd3bc3e008add670cf8555417b5b289fa1128f2f0a3
+#31 resolve docker.io/library/eclipse-temurin:17-jre-alpine@sha256:2b4113ae80e31f103b284dd3bc3e008add670cf8555417b5b289fa1128f2f0a3 0.1s done
+#31 DONE 0.1s
+
+#32 [audit-notification-service internal] load .dockerignore
+#32 transferring context: 86B done
+#32 DONE 0.0s
+
+#33 [frontend 1/4] FROM docker.io/library/nginx:alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
+#33 resolve docker.io/library/nginx:alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8 0.0s done
+#33 DONE 0.1s
+
+#25 [discovery-server internal] load build context
+#25 transferring context: 747B done
+#25 DONE 0.1s
+
+#26 [profile-service-2 internal] load build context
+#26 transferring context: 2.50kB 0.0s done
+#26 DONE 0.1s
+
+#20 [payment-service internal] load build context
+#20 transferring context: 6.34kB 0.0s done
+#20 DONE 0.1s
+
+#34 [audit-notification-service 1/6] FROM docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+#34 resolve docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 0.0s done
+#34 DONE 0.0s
+
+#24 [document-service internal] load build context
+#24 transferring context: 2.58kB 0.0s done
+#24 DONE 0.1s
+
+#22 [api-gateway internal] load build context
+#22 transferring context: 1.03kB done
+#22 DONE 0.1s
+
+#35 [frontend internal] load build context
+#35 transferring context: 189B done
+#35 DONE 0.1s
+
+#36 [audit-notification-service internal] load build context
+#36 transferring context: 187B done
+#36 DONE 0.1s
+
+#37 [profile-service-2 build 4/5] COPY src ./src
+#37 CACHED
+
+#38 [profile-service-2 build 3/5] COPY pom.xml .
+#38 CACHED
+
+#39 [profile-service-2 build 5/5] RUN mvn -B -DskipTests package
+#39 CACHED
+
+#40 [profile-service-2 runtime 4/4] COPY --from=build --chown=app:app /workspace/target/*.jar /app/app.jar
+#40 CACHED
+
+#41 [class-service build 4/4] RUN --mount=type=cache,id=training-maven,target=/root/.m2 mvn -B -pl class-service -am -DskipTests package
+#41 CACHED
+
+#42 [frontend 2/4] COPY index.html style.css app.js /usr/share/nginx/html/
+#42 CACHED
+
+#43 [frontend 3/4] COPY openapi/training.json /usr/share/nginx/html/openapi/training.json
+#43 CACHED
+
+#44 [class-service stage-1 4/4] COPY --from=build --chown=app:app /workspace/class-service/target/app.jar .
+#44 CACHED
+
+#45 [frontend 4/4] COPY nginx.conf /etc/nginx/conf.d/default.conf
+#45 CACHED
+
+#46 [payment-service build 4/4] RUN --mount=type=cache,id=training-maven,target=/root/.m2 mvn -B -pl payment-service -am -DskipTests package
+#46 CACHED
+
+#47 [course-service build 4/4] RUN --mount=type=cache,id=training-maven,target=/root/.m2 mvn -B -pl course-service -am -DskipTests package
+#47 CACHED
+
+#48 [payment-service stage-1 3/4] WORKDIR /app
+#48 CACHED
+
+#49 [payment-service stage-1 2/4] RUN apk add --no-cache curl && addgroup -S app && adduser -S -G app -u 10001 app
+#49 CACHED
+
+#50 [enrollment-service build 4/4] RUN --mount=type=cache,id=training-maven,target=/root/.m2 mvn -B -pl enrollment-service -am -DskipTests package
+#50 CACHED
+
+#51 [payment-service build 3/4] COPY . .
+#51 CACHED
+
+#52 [course-service stage-1 4/4] COPY --from=build --chown=app:app /workspace/course-service/target/app.jar .
+#52 CACHED
+
+#53 [discovery-server build 3/5] COPY pom.xml .
+#53 CACHED
+
+#54 [discovery-server build 5/5] RUN mvn -B -DskipTests package
+#54 CACHED
+
+#55 [discovery-server build 4/5] COPY src ./src
+#55 CACHED
+
+#56 [payment-service stage-1 4/4] COPY --from=build --chown=app:app /workspace/payment-service/target/app.jar .
+#56 CACHED
+
+#57 [discovery-server runtime 4/4] COPY --from=build --chown=app:app /workspace/target/*.jar /app/app.jar
+#57 CACHED
+
+#58 [enrollment-service stage-1 4/4] COPY --from=build --chown=app:app /workspace/enrollment-service/target/app.jar .
+#58 CACHED
+
+#59 [api-gateway build 3/5] COPY pom.xml .
+#59 CACHED
+
+#60 [api-gateway build 4/5] COPY src ./src
+#60 CACHED
+
+#61 [api-gateway build 5/5] RUN mvn -B -DskipTests package
+#61 CACHED
+
+#62 [api-gateway runtime 4/4] COPY --from=build --chown=app:app /workspace/target/*.jar /app/app.jar
+#62 CACHED
+
+#63 [document-service runtime 2/4] RUN apk add --no-cache curl     && addgroup -S app     && adduser -S -G app -u 10001 app
+#63 CACHED
+
+#64 [document-service build 4/5] COPY src ./src
+#64 CACHED
+
+#65 [document-service runtime 4/5] RUN mkdir -p /app/uploads && chown app:app /app/uploads
+#65 CACHED
+
+#66 [document-service build 3/5] COPY pom.xml .
+#66 CACHED
+
+#67 [document-service runtime 3/4] WORKDIR /app
+#67 CACHED
+
+#68 [document-service build 5/5] RUN mvn -B -DskipTests package
+#68 CACHED
+
+#69 [document-service build 2/4] WORKDIR /workspace
+#69 CACHED
+
+#70 [document-service runtime 5/5] COPY --from=build --chown=app:app /workspace/target/*.jar /app/app.jar
+#70 CACHED
+
+#71 [audit-notification-service 3/6] COPY package.json package-lock.json ./
+#71 CACHED
+
+#72 [audit-notification-service 5/6] COPY index.js ./
+#72 CACHED
+
+#73 [audit-notification-service 4/6] RUN npm ci --omit=dev --no-audit --no-fund
+#73 CACHED
+
+#74 [audit-notification-service 2/6] WORKDIR /app
+#74 CACHED
+
+#75 [audit-notification-service 6/6] COPY migrations ./migrations
+#75 CACHED
+
+#76 [api-gateway] exporting to image
+#76 exporting layers done
+#76 exporting manifest sha256:f2fe3f57582c55c72b61971f8e158ee3465d7b9a511aee9cfe9161684c477219 0.0s done
+#76 exporting config sha256:4ad76a28cb4344f573197e60474b43e88f4c6eef58b7dabe88ae9fee1c81881a
+#76 exporting config sha256:4ad76a28cb4344f573197e60474b43e88f4c6eef58b7dabe88ae9fee1c81881a 0.0s done
+#76 exporting attestation manifest sha256:c1182892c6b8f0d1e25d952a11aab9efcdad3cd1209604142507db89a4228a06
+#76 exporting attestation manifest sha256:c1182892c6b8f0d1e25d952a11aab9efcdad3cd1209604142507db89a4228a06 0.2s done
+#76 exporting manifest list sha256:74bad08ea85ced462b5c25c6b77d004eb3c3390cc3a9c2e7c2b57e1987c3b404
+#76 exporting manifest list sha256:74bad08ea85ced462b5c25c6b77d004eb3c3390cc3a9c2e7c2b57e1987c3b404 0.1s done
+#76 naming to docker.io/library/th9-10-proof-api-gateway:latest 0.0s done
+#76 unpacking to docker.io/library/th9-10-proof-api-gateway:latest
+#76 ...
+
+#77 [discovery-server] exporting to image
+#77 exporting layers done
+#77 exporting manifest sha256:70d8847537eac2bb6081c541fac2be905596c618dc653af36501d512496483a8 0.0s done
+#77 exporting config sha256:2b506ac7d56e8a64a1e578765b45da8010f7990908ead9307a2a2816f985af71 0.0s done
+#77 exporting attestation manifest sha256:9d67f0a90a6e19f996e51bf1b91ef7032e48a1a27856a4722524b68bdaa09c84 0.2s done
+#77 exporting manifest list sha256:71fbdc672135086c34d9d3f45107544933dea8ac8d9797f90a6ea2d571ed6b7f 0.1s done
+#77 naming to docker.io/library/th9-10-proof-discovery-server:latest 0.0s done
+#77 unpacking to docker.io/library/th9-10-proof-discovery-server:latest 0.0s done
+#77 DONE 0.7s
+
+#78 [course-service] exporting to image
+#78 exporting layers done
+#78 exporting manifest sha256:8284765be7e987bfc1a7bd511ef99fa285c8bd767300eab0ddf031e12766911b done
+#78 exporting config sha256:a32ba8201ddff6a20bff04d3d214a0a9d9704e180e31292f1f97ff52793c3abe 0.0s done
+#78 exporting attestation manifest sha256:88f6fac8f86040851ab5895c51bb3558320445dc926c37ffea199877b3863f17 0.2s done
+#78 exporting manifest list sha256:8dc31dd197cb245dad01dfc8d3502e41d2ec39570557767a1b98516fb7c41cf3 0.1s done
+#78 naming to docker.io/library/th9-10-proof-course-service:latest 0.1s done
+#78 unpacking to docker.io/library/th9-10-proof-course-service:latest 0.1s done
+#78 DONE 0.7s
+
+#79 [payment-service] exporting to image
+#79 exporting layers done
+#79 exporting manifest sha256:309bf4d3c161c04dbe3d3eb29a94e495139d49d8375bd4f5b0ca373051641948 0.0s done
+#79 exporting config sha256:3eb3643f304a3346431614266352f727e5c4a20148dc9b1873e8eb0f26e2418e 0.0s done
+#79 exporting attestation manifest sha256:cecaf72d819ba5e73140e06de4d8609dcba37280e7cf1184c4d5ac807468d2b6 0.2s done
+#79 exporting manifest list sha256:453ee89b567cecd19f4622bd3466ba50f90a67b8b4602e84832fd4e027f22371 0.1s done
+#79 naming to docker.io/library/th9-10-proof-payment-service:latest 0.0s done
+#79 unpacking to docker.io/library/th9-10-proof-payment-service:latest 0.1s done
+#79 DONE 0.7s
+
+#76 [api-gateway] exporting to image
+#76 unpacking to docker.io/library/th9-10-proof-api-gateway:latest 0.1s done
+#76 DONE 0.7s
+
+#80 [class-service] exporting to image
+#80 exporting layers done
+#80 exporting manifest sha256:5b2f2a2cb8b4346d6047bcdf6a8a6ad836d5404bda1c7ffda3429b41bede8c02 done
+#80 exporting config sha256:aa5c935f8b601dedf44f3d0b47a5bea4796a529603c8d7123365fc3b5d928e90 0.0s done
+#80 exporting attestation manifest sha256:d2cff89c1e1ffdad1c4b2a9c34d241aecd64251dc8322b82b3c411de75688161 0.2s done
+#80 exporting manifest list sha256:5fc6d726605609d47cf2943eb852261ebadf6d3ee3e66f7d963f71e9d69d7b7a 0.1s done
+#80 naming to docker.io/library/th9-10-proof-class-service:latest 0.1s done
+#80 unpacking to docker.io/library/th9-10-proof-class-service:latest 0.1s done
+#80 DONE 0.7s
+
+#81 [enrollment-service] exporting to image
+#81 exporting layers done
+#81 exporting manifest sha256:3bfb2a8f91d26f5de7337c6512911d3d2d9ab75607996ac0996b82f0455d5a54 0.0s done
+#81 exporting config sha256:d61d7a5ef5960c4c64565602e34cc7f605fabcb1e710e283b5a408d9072c1c33 0.0s done
+#81 exporting attestation manifest sha256:06a86931873248bd24018337da1c4a781dacfbdf48e9c6c3bc23605b9502ca3f 0.2s done
+#81 exporting manifest list sha256:d30bcbcdb1503409d8e79ee39e464cb863ebd8bfdbaedd1ba647880f04e5dcbe 0.1s done
+#81 naming to docker.io/library/th9-10-proof-enrollment-service:latest 0.0s done
+#81 unpacking to docker.io/library/th9-10-proof-enrollment-service:latest 0.1s done
+#81 DONE 0.7s
+
+#82 [document-service] exporting to image
+#82 exporting layers done
+#82 exporting manifest sha256:92478392adf65bb7688a909351eceb4301efeb53d35e0e59b2f9dd45f9d7dcc9 0.0s done
+#82 exporting config sha256:3d19b25c0a40fe299110d3b03c678829749974b31cdbeb2de945cb9b81e8ecb2 0.0s done
+#82 exporting attestation manifest sha256:ca9f0da62c99210412214539e91a147fc274bbd630114331d44634623f987af5 0.2s done
+#82 exporting manifest list sha256:86cb8da26e1d8c3c9047820be74f3fb00986f7984924a464f679e0e165764260 0.1s done
+#82 naming to docker.io/library/th9-10-proof-document-service:latest 0.0s done
+#82 unpacking to docker.io/library/th9-10-proof-document-service:latest 0.0s done
+#82 DONE 0.7s
+
+#83 [profile-service-2] exporting to image
+#83 exporting layers done
+#83 exporting manifest sha256:568f673849ebf96bd90736f1726ad43150a36bcd0f44061ddea762bf67448a72 0.0s done
+#83 exporting config sha256:b238f7514783fa320091b8089987afff7c0d906f3b776fbe8b00db66b3673f45 0.0s done
+#83 exporting attestation manifest sha256:23ceb7a5c21e730d9110e9a42fb1b6c0c6906be19aafa5602ebe8b8c858de7db 0.2s done
+#83 exporting manifest list sha256:6ea3edd63d2d67914b66b5155e3f9b38e1a822716f2f0ca628f1a63b48234c08 0.1s done
+#83 naming to docker.io/library/th9-10-proof-profile-service-2:latest 0.0s done
+#83 unpacking to docker.io/library/th9-10-proof-profile-service-2:latest 0.1s done
+#83 DONE 0.7s
+
+#84 [profile-service] exporting to image
+#84 exporting layers done
+#84 exporting manifest sha256:42f04a77406f8e670656830abcd216414cb45484d897003c8d280bbdf43d4873 0.0s done
+#84 exporting config sha256:9e42344cebf13eb8feff7bf1a4d2ef4697d2c144ea9c2af132c310ca8c438051 0.0s done
+#84 exporting attestation manifest sha256:baf3daf649551686e983b6d20343006ca4776f8201aa4fee13f3758c6ff55b13 0.2s done
+#84 exporting manifest list sha256:6a85c3bebfdffb720e652a76e3e916a171540e8e2868f3ffe0f3e3d71a95fcfa 0.1s done
+#84 naming to docker.io/library/th9-10-proof-profile-service:latest 0.0s done
+#84 unpacking to docker.io/library/th9-10-proof-profile-service:latest 0.1s done
+#84 DONE 0.7s
+
+#85 [frontend] exporting to image
+#85 exporting layers done
+#85 exporting manifest sha256:e43d5cfcfe4fcefc80bc69935ce4fb98fb326536ff439a8410e6f78b7d1e289c 0.0s done
+#85 exporting config sha256:389deba053043e6a24673f728ffe69da2629a202534b9571027203ab5931ea8e 0.0s done
+#85 exporting attestation manifest sha256:855ace93d663f58ffdad36faba926e3259f0846e125630c4a4abbd87e3f78897 0.2s done
+#85 exporting manifest list sha256:4ff7c6de01d45fe448df404a55278a04f0b268d6a37f4ed738ffe5479c79f629 0.1s done
+#85 naming to docker.io/library/th9-10-proof-frontend:latest 0.0s done
+#85 unpacking to docker.io/library/th9-10-proof-frontend:latest 0.1s done
+#85 DONE 0.7s
+
+#86 [audit-notification-service] exporting to image
+#86 exporting layers done
+#86 exporting manifest sha256:640389b8b7e8031b2b7eb7f6931a889bcd2874472385d76c243b716f0e11074c 0.0s done
+#86 exporting config sha256:07e3785b5e7f8ee34ff9d21198a8b6704dcd8ba275c027e64f146e38f03f7386 0.1s done
+#86 exporting attestation manifest sha256:bdfc27f280cb0e702101effdb3b6e994ee801153c5088827f45f64d496ace71c 0.2s done
+#86 exporting manifest list sha256:2992854564615b86516f94d718b76e398184550974616b76d69cc96586432fcf 0.1s done
+#86 naming to docker.io/library/th9-10-proof-audit-notification-service:latest 0.0s done
+#86 unpacking to docker.io/library/th9-10-proof-audit-notification-service:latest 0.1s done
+#86 DONE 0.7s
+
+#87 [course-service] resolving provenance for metadata file
+#87 DONE 0.1s
+
+#88 [profile-service-2] resolving provenance for metadata file
+#88 DONE 0.1s
+
+#89 [profile-service] resolving provenance for metadata file
+#89 DONE 0.1s
+
+#90 [frontend] resolving provenance for metadata file
+#90 DONE 0.1s
+
+#91 [class-service] resolving provenance for metadata file
+#91 DONE 0.1s
+
+#92 [api-gateway] resolving provenance for metadata file
+#92 DONE 0.1s
+
+#93 [audit-notification-service] resolving provenance for metadata file
+#93 DONE 0.1s
+
+#94 [discovery-server] resolving provenance for metadata file
+#94 DONE 0.1s
+
+#95 [payment-service] resolving provenance for metadata file
+#95 DONE 0.1s
+
+#96 [enrollment-service] resolving provenance for metadata file
+#96 DONE 0.1s
+
+#97 [document-service] resolving provenance for metadata file
+#97 DONE 0.0s
+ Image th9-10-proof-discovery-server Built 
+ Image th9-10-proof-audit-notification-service Built 
+ Image th9-10-proof-enrollment-service Built 
+ Image th9-10-proof-frontend Built 
+ Image th9-10-proof-profile-service-2 Built 
+ Image th9-10-proof-class-service Built 
+ Image th9-10-proof-profile-service Built 
+ Image th9-10-proof-document-service Built 
+ Image th9-10-proof-api-gateway Built 
+ Image th9-10-proof-course-service Built 
+ Image th9-10-proof-payment-service Built 
+ Container th9-10-proof-discovery-server-1 Running 
+ Container th9-10-proof-class-db-1 Running 
+ Container th9-10-proof-payment-service-1 Running 
+ Container th9-10-proof-enrollment-service-1 Running 
+ Container th9-10-proof-audit-notification-service-1 Running 
+ Container th9-10-proof-course-service-1 Running 
+ Container th9-10-proof-payment-db-1 Running 
+ Container th9-10-proof-rabbitmq-1 Running 
+ Container th9-10-proof-course-db-1 Running 
+ Container th9-10-proof-enrollment-db-1 Running 
+ Container th9-10-proof-profile-service-1 Running 
+ Container th9-10-proof-class-service-1 Running 
+ Container th9-10-proof-grafana-1 Running 
+ Container th9-10-proof-profile-service-2-1 Running 
+ Container th9-10-proof-api-gateway-1 Running 
+ Container th9-10-proof-frontend-1 Running 
+ Container th9-10-proof-prometheus-1 Running 
+ Container th9-10-proof-document-service-1 Running 
+ Container th9-10-proof-postgres-1 Running 
+ Container th9-10-proof-enrollment-db-1 Waiting 
+ Container th9-10-proof-discovery-server-1 Waiting 
+ Container th9-10-proof-discovery-server-1 Waiting 
+ Container th9-10-proof-rabbitmq-1 Waiting 
+ Container th9-10-proof-rabbitmq-1 Waiting 
+ Container th9-10-proof-discovery-server-1 Waiting 
+ Container th9-10-proof-postgres-1 Waiting 
+ Container th9-10-proof-discovery-server-1 Waiting 
+ Container th9-10-proof-rabbitmq-1 Waiting 
+ Container th9-10-proof-payment-db-1 Waiting 
+ Container th9-10-proof-course-db-1 Waiting 
+ Container th9-10-proof-discovery-server-1 Waiting 
+ Container th9-10-proof-class-db-1 Waiting 
+ Container th9-10-proof-postgres-1 Waiting 
+ Container th9-10-proof-discovery-server-1 Waiting 
+ Container th9-10-proof-discovery-server-1 Healthy 
+ Container th9-10-proof-class-db-1 Healthy 
+ Container th9-10-proof-rabbitmq-1 Healthy 
+ Container th9-10-proof-postgres-1 Healthy 
+ Container th9-10-proof-discovery-server-1 Healthy 
+ Container th9-10-proof-rabbitmq-1 Healthy 
+ Container th9-10-proof-postgres-1 Healthy 
+ Container th9-10-proof-course-db-1 Healthy 
+ Container th9-10-proof-payment-db-1 Healthy 
+ Container th9-10-proof-discovery-server-1 Healthy 
+ Container th9-10-proof-discovery-server-1 Healthy 
+ Container th9-10-proof-rabbitmq-1 Healthy 
+ Container th9-10-proof-profile-service-1 Waiting 
+ Container th9-10-proof-postgres-1 Waiting 
+ Container th9-10-proof-rabbitmq-1 Waiting 
+ Container th9-10-proof-discovery-server-1 Waiting 
+ Container th9-10-proof-profile-service-1 Waiting 
+ Container th9-10-proof-postgres-1 Waiting 
+ Container th9-10-proof-discovery-server-1 Waiting 
+ Container th9-10-proof-rabbitmq-1 Waiting 
+ Container th9-10-proof-enrollment-db-1 Healthy 
+ Container th9-10-proof-discovery-server-1 Healthy 
+ Container th9-10-proof-discovery-server-1 Healthy 
+ Container th9-10-proof-profile-service-1 Healthy 
+ Container th9-10-proof-postgres-1 Healthy 
+ Container th9-10-proof-postgres-1 Healthy 
+ Container th9-10-proof-profile-service-1 Healthy 
+ Container th9-10-proof-discovery-server-1 Healthy 
+ Container th9-10-proof-rabbitmq-1 Healthy 
+ Container th9-10-proof-rabbitmq-1 Healthy 
+ Container th9-10-proof-discovery-server-1 Healthy 
+ Container th9-10-proof-profile-service-1 Waiting 
+ Container th9-10-proof-document-service-1 Waiting 
+ Container th9-10-proof-audit-notification-service-1 Waiting 
+ Container th9-10-proof-discovery-server-1 Waiting 
+ Container th9-10-proof-discovery-server-1 Healthy 
+ Container th9-10-proof-profile-service-1 Healthy 
+ Container th9-10-proof-audit-notification-service-1 Healthy 
+ Container th9-10-proof-document-service-1 Healthy 
+ Container th9-10-proof-api-gateway-1 Waiting 
+ Container th9-10-proof-api-gateway-1 Healthy 
+ Container th9-10-proof-audit-notification-service-1 Waiting 
+ Container th9-10-proof-frontend-1 Waiting 
+ Container th9-10-proof-prometheus-1 Waiting 
+ Container th9-10-proof-class-service-1 Waiting 
+ Container th9-10-proof-discovery-server-1 Waiting 
+ Container th9-10-proof-profile-service-2-1 Waiting 
+ Container th9-10-proof-course-service-1 Waiting 
+ Container th9-10-proof-api-gateway-1 Waiting 
+ Container th9-10-proof-document-service-1 Waiting 
+ Container th9-10-proof-course-db-1 Waiting 
+ Container th9-10-proof-payment-db-1 Waiting 
+ Container th9-10-proof-rabbitmq-1 Waiting 
+ Container th9-10-proof-class-db-1 Waiting 
+ Container th9-10-proof-enrollment-db-1 Waiting 
+ Container th9-10-proof-payment-service-1 Waiting 
+ Container th9-10-proof-enrollment-service-1 Waiting 
+ Container th9-10-proof-postgres-1 Waiting 
+ Container th9-10-proof-grafana-1 Waiting 
+ Container th9-10-proof-profile-service-1 Waiting 
+ Container th9-10-proof-profile-service-1 Healthy 
+ Container th9-10-proof-api-gateway-1 Healthy 
+ Container th9-10-proof-enrollment-db-1 Healthy 
+ Container th9-10-proof-discovery-server-1 Healthy 
+ Container th9-10-proof-profile-service-2-1 Healthy 
+ Container th9-10-proof-course-service-1 Healthy 
+ Container th9-10-proof-course-db-1 Healthy 
+ Container th9-10-proof-grafana-1 Healthy 
+ Container th9-10-proof-class-db-1 Healthy 
+ Container th9-10-proof-payment-db-1 Healthy 
+ Container th9-10-proof-document-service-1 Healthy 
+ Container th9-10-proof-frontend-1 Healthy 
+ Container th9-10-proof-payment-service-1 Healthy 
+ Container th9-10-proof-enrollment-service-1 Healthy 
+ Container th9-10-proof-audit-notification-service-1 Healthy 
+ Container th9-10-proof-prometheus-1 Healthy 
+ Container th9-10-proof-postgres-1 Healthy 
+ Container th9-10-proof-rabbitmq-1 Healthy 
+ Container th9-10-proof-class-service-1 Healthy 

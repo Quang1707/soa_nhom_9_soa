@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: enrollment-service
+  config:
+    import: classpath:training-defaults.yml
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    username: ${RABBITMQ_USER}
+    password: ${RABBITMQ_PASSWORD}
+    connection-timeout: 2s
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
+management:
+  health:
+    rabbit:
+      enabled: false

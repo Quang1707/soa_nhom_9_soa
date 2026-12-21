@@ -1,0 +1,1220 @@
+{
+  "info": {
+    "name": "SOA TH9–TH10 · Training",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8080"
+    },
+    {
+      "key": "demoPassword",
+      "value": "DemoPassword123!"
+    },
+    {
+      "key": "classCode",
+      "value": "SOA-01"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "enrollmentId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Smoke API",
+      "item": [
+        {
+          "name": "Đăng nhập sinh viên",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\":\"student01\",\"password\":\"{{demoPassword}}\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('token', pm.response.json().accessToken);",
+                  "pm.test('Correlation header', () => pm.expect(pm.response.headers.get('X-Correlation-Id')).to.match(/^[A-Za-z0-9_-]{1,64}$/));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Danh mục khóa học",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/courses"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Có khóa học JAVA-SOA', () => pm.expect(pm.response.json().some(course => course.code === 'JAVA-SOA')).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Danh mục lớp",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/classes"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Có số chỗ', () => pm.expect(pm.response.json()[0]).to.have.property('availableSeats'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ghi danh hợp lệ",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/enrollments",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"studentId\":\"SV001\",\"courseCode\":\"JAVA-SOA\",\"classCode\":\"{{classCode}}\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Đã ghi danh', () => pm.expect(pm.response.json().status).to.eql('ENROLLED'));",
+                  "pm.collectionVariables.set('enrollmentId', pm.response.json().id);",
+                  "pm.test('Correlation header', () => pm.expect(pm.response.headers.get('X-Correlation-Id')).to.match(/^[A-Za-z0-9_-]{1,64}$/));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Gửi lại giữ nguyên ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/enrollments",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"studentId\":\"SV001\",\"courseCode\":\"JAVA-SOA\",\"classCode\":\"{{classCode}}\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Không tạo ID khác', () => pm.expect(pm.response.json().id).to.eql(pm.collectionVariables.get('enrollmentId')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Tra cứu đăng ký",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/enrollments/{{enrollmentId}}",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Đúng hồ sơ', () => pm.expect(pm.response.json().studentId).to.eql('SV001'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Thiếu JWT",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/enrollments",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"studentId\":\"SV001\",\"courseCode\":\"JAVA-SOA\",\"classCode\":\"{{classCode}}\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sai chủ hồ sơ",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/enrollments",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"studentId\":\"SV002\",\"courseCode\":\"JAVA-SOA\",\"classCode\":\"{{classCode}}\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403', () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Mã học viên sai định dạng",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/enrollments",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"studentId\":\"SV 001\",\"courseCode\":\"JAVA-SOA\",\"classCode\":\"{{classCode}}\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Mã ghi danh không tồn tại",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/enrollments/00000000-0000-0000-0000-000000000001",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "normal",
+      "item": [
+        {
+          "name": "TR01 Đăng ký hợp lệ",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/enrollments",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{prefix}}-TR01"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"studentId\": \"SV001\", \"courseCode\": \"JAVA-SOA\", \"classCode\": \"{{prefix}}-happy\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TR01 HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('ENROLLED', () => pm.expect(pm.response.json().status).to.equal('ENROLLED'));",
+                  "pm.test('Correlation ID', () => pm.expect(pm.response.headers.get('X-Correlation-Id')).to.eql(pm.variables.replaceIn('{{prefix}}-TR01')));",
+                  "pm.test('Enrollment ID', () => pm.expect(pm.response.json().id).to.eql(pm.variables.get('id_happy')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TR02 Học viên không tồn tại",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/enrollments",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{prefix}}-TR02"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"studentId\": \"ABSENT\", \"courseCode\": \"JAVA-SOA\", \"classCode\": \"{{prefix}}-missingStudent\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TR02 HTTP 404', () => pm.response.to.have.status(404));",
+                  "pm.test('PROFILE_REJECTED', () => pm.expect(pm.response.json().code).to.equal('PROFILE_REJECTED'));",
+                  "pm.test('Correlation ID', () => pm.expect(pm.response.headers.get('X-Correlation-Id')).to.eql(pm.variables.replaceIn('{{prefix}}-TR02')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TR03 Khóa học không tồn tại",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/enrollments",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{prefix}}-TR03"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"studentId\": \"SV001\", \"courseCode\": \"NO-COURSE\", \"classCode\": \"{{prefix}}-missingCourse\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TR03 HTTP 404', () => pm.response.to.have.status(404));",
+                  "pm.test('COURSE_REJECTED', () => pm.expect(pm.response.json().code).to.equal('COURSE_REJECTED'));",
+                  "pm.test('Correlation ID', () => pm.expect(pm.response.headers.get('X-Correlation-Id')).to.eql(pm.variables.replaceIn('{{prefix}}-TR03')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TR04 Lớp không tồn tại",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/enrollments",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{prefix}}-TR04"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"studentId\": \"SV001\", \"courseCode\": \"JAVA-SOA\", \"classCode\": \"NO-CLASS\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TR04 HTTP 404', () => pm.response.to.have.status(404));",
+                  "pm.test('CLASS_REJECTED', () => pm.expect(pm.response.json().code).to.equal('CLASS_REJECTED'));",
+                  "pm.test('Correlation ID', () => pm.expect(pm.response.headers.get('X-Correlation-Id')).to.eql(pm.variables.replaceIn('{{prefix}}-TR04')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TR05 Thiếu môn tiên quyết",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/enrollments",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{prefix}}-TR05"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"studentId\": \"SV001\", \"courseCode\": \"SOA-ADV\", \"classCode\": \"{{prefix}}-advanced\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TR05 HTTP 409', () => pm.response.to.have.status(409));",
+                  "pm.test('PREREQUISITE_REQUIRED', () => pm.expect(pm.response.json().code).to.equal('PREREQUISITE_REQUIRED'));",
+                  "pm.test('Correlation ID', () => pm.expect(pm.response.headers.get('X-Correlation-Id')).to.eql(pm.variables.replaceIn('{{prefix}}-TR05')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TR06 Lớp hết chỗ",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/enrollments",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{prefix}}-TR06"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"studentId\": \"SV002\", \"courseCode\": \"JAVA-SOA\", \"classCode\": \"{{prefix}}-happy\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TR06 HTTP 409', () => pm.response.to.have.status(409));",
+                  "pm.test('CLASS_REJECTED', () => pm.expect(pm.response.json().code).to.equal('CLASS_REJECTED'));",
+                  "pm.test('Correlation ID', () => pm.expect(pm.response.headers.get('X-Correlation-Id')).to.eql(pm.variables.replaceIn('{{prefix}}-TR06')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TR07 Đăng ký lại cùng lớp",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/enrollments",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{prefix}}-TR07"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"studentId\": \"SV001\", \"courseCode\": \"JAVA-SOA\", \"classCode\": \"{{prefix}}-happy\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TR07 HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('ENROLLED', () => pm.expect(pm.response.json().status).to.equal('ENROLLED'));",
+                  "pm.test('Correlation ID', () => pm.expect(pm.response.headers.get('X-Correlation-Id')).to.eql(pm.variables.replaceIn('{{prefix}}-TR07')));",
+                  "pm.test('Enrollment ID', () => pm.expect(pm.response.json().id).to.eql(pm.variables.get('id_happy')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TR08 Hủy đăng ký đã xác nhận",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/enrollments/{{id_happy}}/cancel",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{prefix}}-TR08"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TR08 HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('CANCELLED', () => pm.expect(pm.response.json().status).to.equal('CANCELLED'));",
+                  "pm.test('Correlation ID', () => pm.expect(pm.response.headers.get('X-Correlation-Id')).to.eql(pm.variables.replaceIn('{{prefix}}-TR08')));",
+                  "pm.test('Enrollment ID', () => pm.expect(pm.response.json().id).to.eql(pm.variables.get('id_happy')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TR09 Xác minh học viên và đăng ký",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/enrollments",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{prefix}}-TR09"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"studentId\": \"SV001\", \"courseCode\": \"JAVA-SOA\", \"classCode\": \"{{prefix}}-profile\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TR09 HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('ENROLLED', () => pm.expect(pm.response.json().status).to.equal('ENROLLED'));",
+                  "pm.test('Correlation ID', () => pm.expect(pm.response.headers.get('X-Correlation-Id')).to.eql(pm.variables.replaceIn('{{prefix}}-TR09')));",
+                  "pm.test('Enrollment ID', () => pm.expect(pm.response.json().id).to.eql(pm.variables.get('id_profile')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TR10 Student Provider trả 404",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/enrollments",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{prefix}}-TR10"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"studentId\": \"ABSENT\", \"courseCode\": \"JAVA-SOA\", \"classCode\": \"{{prefix}}-missingStudent\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TR10 HTTP 404', () => pm.response.to.have.status(404));",
+                  "pm.test('PROFILE_REJECTED', () => pm.expect(pm.response.json().code).to.equal('PROFILE_REJECTED'));",
+                  "pm.test('Correlation ID', () => pm.expect(pm.response.headers.get('X-Correlation-Id')).to.eql(pm.variables.replaceIn('{{prefix}}-TR10')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TR11 Course Provider trả học phí",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/enrollments",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{prefix}}-TR11"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"studentId\": \"SV001\", \"courseCode\": \"JAVA-SOA\", \"classCode\": \"{{prefix}}-course\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TR11 HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('ENROLLED', () => pm.expect(pm.response.json().status).to.equal('ENROLLED'));",
+                  "pm.test('Correlation ID', () => pm.expect(pm.response.headers.get('X-Correlation-Id')).to.eql(pm.variables.replaceIn('{{prefix}}-TR11')));",
+                  "pm.test('Enrollment ID', () => pm.expect(pm.response.json().id).to.eql(pm.variables.get('id_course')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TR13 Class Provider giữ chỗ",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/enrollments",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{prefix}}-TR13"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"studentId\": \"SV001\", \"courseCode\": \"JAVA-SOA\", \"classCode\": \"{{prefix}}-classOk\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TR13 HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('ENROLLED', () => pm.expect(pm.response.json().status).to.equal('ENROLLED'));",
+                  "pm.test('Correlation ID', () => pm.expect(pm.response.headers.get('X-Correlation-Id')).to.eql(pm.variables.replaceIn('{{prefix}}-TR13')));",
+                  "pm.test('Enrollment ID', () => pm.expect(pm.response.json().id).to.eql(pm.variables.get('id_classOk')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TR14 Class Provider từ chối khi hết chỗ",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/enrollments",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{prefix}}-TR14"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"studentId\": \"SV002\", \"courseCode\": \"JAVA-SOA\", \"classCode\": \"{{prefix}}-classOk\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TR14 HTTP 409', () => pm.response.to.have.status(409));",
+                  "pm.test('CLASS_REJECTED', () => pm.expect(pm.response.json().code).to.equal('CLASS_REJECTED'));",
+                  "pm.test('Correlation ID', () => pm.expect(pm.response.headers.get('X-Correlation-Id')).to.eql(pm.variables.replaceIn('{{prefix}}-TR14')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TR17 Thanh toán học phí thành công",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/enrollments",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{prefix}}-TR17"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"studentId\": \"SV001\", \"courseCode\": \"JAVA-SOA\", \"classCode\": \"{{prefix}}-paid\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TR17 HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('ENROLLED', () => pm.expect(pm.response.json().status).to.equal('ENROLLED'));",
+                  "pm.test('Correlation ID', () => pm.expect(pm.response.headers.get('X-Correlation-Id')).to.eql(pm.variables.replaceIn('{{prefix}}-TR17')));",
+                  "pm.test('Enrollment ID', () => pm.expect(pm.response.json().id).to.eql(pm.variables.get('id_paid')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TR18 Payment từ chối giao dịch",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/enrollments",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{prefix}}-TR18"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"studentId\": \"SV001\", \"courseCode\": \"JAVA-SOA\", \"classCode\": \"{{prefix}}-declined\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TR18 HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('PAYMENT_FAILED', () => pm.expect(pm.response.json().status).to.equal('PAYMENT_FAILED'));",
+                  "pm.test('Correlation ID', () => pm.expect(pm.response.headers.get('X-Correlation-Id')).to.eql(pm.variables.replaceIn('{{prefix}}-TR18')));",
+                  "pm.test('Enrollment ID', () => pm.expect(pm.response.json().id).to.eql(pm.variables.get('id_declined')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TR21 Gửi lại yêu cầu thanh toán",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/enrollments/{{id_paid}}/payment",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{prefix}}-TR21"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TR21 HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('ENROLLED', () => pm.expect(pm.response.json().status).to.equal('ENROLLED'));",
+                  "pm.test('Correlation ID', () => pm.expect(pm.response.headers.get('X-Correlation-Id')).to.eql(pm.variables.replaceIn('{{prefix}}-TR21')));",
+                  "pm.test('Enrollment ID', () => pm.expect(pm.response.json().id).to.eql(pm.variables.get('id_paid')));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "course-down",
+      "item": [
+        {
+          "name": "TR12 Dừng Course Provider",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/enrollments",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{prefix}}-TR12"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"studentId\": \"SV001\", \"courseCode\": \"JAVA-SOA\", \"classCode\": \"{{prefix}}-offCourse\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TR12 HTTP 503', () => pm.response.to.have.status(503));",
+                  "pm.test('COURSE_UNAVAILABLE', () => pm.expect(pm.response.json().code).to.equal('COURSE_UNAVAILABLE'));",
+                  "pm.test('Correlation ID', () => pm.expect(pm.response.headers.get('X-Correlation-Id')).to.eql(pm.variables.replaceIn('{{prefix}}-TR12')));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "class-down",
+      "item": [
+        {
+          "name": "TR15 Dừng Class Provider",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/enrollments",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{prefix}}-TR15"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"studentId\": \"SV001\", \"courseCode\": \"JAVA-SOA\", \"classCode\": \"{{prefix}}-offClass\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TR15 HTTP 503', () => pm.response.to.have.status(503));",
+                  "pm.test('CLASS_UNAVAILABLE', () => pm.expect(pm.response.json().code).to.equal('CLASS_UNAVAILABLE'));",
+                  "pm.test('Correlation ID', () => pm.expect(pm.response.headers.get('X-Correlation-Id')).to.eql(pm.variables.replaceIn('{{prefix}}-TR15')));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "course-slow",
+      "item": [
+        {
+          "name": "TR16 Course Provider chậm",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/enrollments",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{prefix}}-TR16"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"studentId\": \"SV001\", \"courseCode\": \"JAVA-SOA\", \"classCode\": \"{{prefix}}-slow\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TR16 HTTP 503', () => pm.response.to.have.status(503));",
+                  "pm.test('COURSE_UNAVAILABLE', () => pm.expect(pm.response.json().code).to.equal('COURSE_UNAVAILABLE'));",
+                  "pm.test('Correlation ID', () => pm.expect(pm.response.headers.get('X-Correlation-Id')).to.eql(pm.variables.replaceIn('{{prefix}}-TR16')));",
+                  "pm.test('Timeout trong ngân sách', () => pm.expect(pm.response.responseTime).to.be.within(2200,7500));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "payment-slow",
+      "item": [
+        {
+          "name": "TR19 Payment chậm",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/enrollments",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{prefix}}-TR19"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"studentId\": \"SV001\", \"courseCode\": \"JAVA-SOA\", \"classCode\": \"{{prefix}}-delayedPay\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TR19 HTTP 202', () => pm.response.to.have.status(202));",
+                  "pm.test('PENDING_PAYMENT', () => pm.expect(pm.response.json().status).to.equal('PENDING_PAYMENT'));",
+                  "pm.test('Correlation ID', () => pm.expect(pm.response.headers.get('X-Correlation-Id')).to.eql(pm.variables.replaceIn('{{prefix}}-TR19')));",
+                  "pm.test('Enrollment ID', () => pm.expect(pm.response.json().id).to.eql(pm.variables.get('id_delayedPay')));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "payment-down",
+      "item": [
+        {
+          "name": "TR20 Dừng Payment Provider",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/enrollments",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{prefix}}-TR20"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"studentId\": \"SV001\", \"courseCode\": \"JAVA-SOA\", \"classCode\": \"{{prefix}}-offPay\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TR20 HTTP 202', () => pm.response.to.have.status(202));",
+                  "pm.test('PENDING_PAYMENT', () => pm.expect(pm.response.json().status).to.equal('PENDING_PAYMENT'));",
+                  "pm.test('Correlation ID', () => pm.expect(pm.response.headers.get('X-Correlation-Id')).to.eql(pm.variables.replaceIn('{{prefix}}-TR20')));",
+                  "pm.test('Enrollment ID', () => pm.expect(pm.response.json().id).to.eql(pm.variables.get('id_offPay')));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "recovery",
+      "item": [
+        {
+          "name": "TR22 Thanh toán sau khi Payment phục hồi",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/enrollments/{{id_offPay}}/payment",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{prefix}}-TR22"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('TR22 HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('ENROLLED', () => pm.expect(pm.response.json().status).to.equal('ENROLLED'));",
+                  "pm.test('Correlation ID', () => pm.expect(pm.response.headers.get('X-Correlation-Id')).to.eql(pm.variables.replaceIn('{{prefix}}-TR22')));",
+                  "pm.test('Enrollment ID', () => pm.expect(pm.response.json().id).to.eql(pm.variables.get('id_offPay')));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

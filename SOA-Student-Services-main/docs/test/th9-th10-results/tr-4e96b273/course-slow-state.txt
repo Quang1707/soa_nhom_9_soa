@@ -1,0 +1,2 @@
+NAME                            IMAGE                                                                     COMMAND                  SERVICE          CREATED       STATUS                   PORTS
+th9-10-proof-course-service-1   sha256:ffd44cc36df33298c71d1abc3d75a896fa5b4459c02f471104b0cfc09e0559f0   "java -XX:MaxRAMPerc…"   course-service   13 days ago   Up 46 seconds (Paused)   127.0.0.1:8085->8085/tcp

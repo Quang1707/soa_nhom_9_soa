@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+  <head><base href="http://127.0.0.1:8761/">
+    <base href="/">
+    <meta charset="utf-8">
+    <title>Eureka</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width">
+
+    <link rel="stylesheet" href="eureka/css/wro.css">
+
+  </head>
+
+  <body id="one">
+    <script type="text/javascript">
+      if ( document.documentMode ) {
+         document.write('<p>You are using an <strong>outdated</strong> browser. Please upgrade your browser to improve your experience.</p>');
+      }
+    </script>
+
+<nav class="navbar navbar-expand-md navbar-dark" role="navigation">
+  <div class="container">
+    <a class="navbar-brand my-auto" href=""><span></span></a>
+    <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarContent">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link px-2" href="">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link px-2" href="/lastn">Last 1000 since startup</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+    <div class="container-fluid xd-container">
+<h1>System Status</h1>
+<div class="row">
+  <div class="col-md-6">
+    <table id='instances' class="table table-condensed table-striped table-hover">
+            <tr>
+        <td>Environment</td>
+        <td>test</td>
+      </tr>
+      <tr>
+        <td>Data center</td>
+        <td>default</td>
+      </tr>
+    </table>
+  </div>
+  <div class="col-md-6">
+    <table id='instances' class="table table-condensed table-striped table-hover">
+      <tr>
+        <td>Current time</td>
+        <td>2026-12-05T18:29:19 +0000</td>
+      </tr>
+      <tr>
+        <td>Uptime</td>
+        <td>00:02</td>
+      </tr>
+      <tr>
+        <td>Lease expiration enabled</td>
+        <td>true</td>
+      </tr>
+      <tr>
+        <td>Renews threshold</td>
+        <td>17</td>
+      </tr>
+      <tr>
+        <td>Renews (last min)</td>
+        <td>57</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+
+<h1>DS Replicas</h1>
+<ul class="list-group mb-3">
+</ul>
+
+      <h1>Instances currently registered with Eureka</h1>
+      <table id='instances' class="table table-striped table-hover">
+        <thead>
+          <tr><th>Application</th><th>AMIs</th><th>Availability Zones</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+              <tr>
+                <td><b>API-GATEWAY</b></td>
+                <td>
+                    <b>n/a</b> (1)
+                </td>
+                <td>
+                    <b></b> (1)
+                </td>
+                <td>
+                    <b>UP</b> (1) -
+                        <a href="http://172.19.0.17:8080/actuator/info" target="_blank">379d310e06a9:api-gateway:8080</a>
+
+                </td>
+              </tr>
+              <tr>
+                <td><b>AUDIT-NOTIFICATION-SERVICE</b></td>
+                <td>
+                    <b>n/a</b> (1)
+                </td>
+                <td>
+                    <b></b> (1)
+                </td>
+                <td>
+                    <b>UP</b> (1) -
+                        <a href="http://audit-notification-service:8083/health" target="_blank">audit-notification-service:audit-notification-service:8083</a>
+
+                </td>
+              </tr>
+              <tr>
+                <td><b>CLASS-SERVICE</b></td>
+                <td>
+                    <b>n/a</b> (1)
+                </td>
+                <td>
+                    <b></b> (1)
+                </td>
+                <td>
+                    <b>UP</b> (1) -
+                        <a href="http://172.19.0.14:8086/actuator/info" target="_blank">05210d10584c:class-service:8086</a>
+
+                </td>
+              </tr>
+              <tr>
+                <td><b>COURSE-SERVICE</b></td>
+                <td>
+                    <b>n/a</b> (1)
+                </td>
+                <td>
+                    <b></b> (1)
+                </td>
+                <td>
+                    <b>UP</b> (1) -
+                        <a href="http://172.19.0.20:8085/actuator/info" target="_blank">a001600e236f:course-service:8085</a>
+
+                </td>
+              </tr>
+              <tr>
+                <td><b>DOCUMENT-SERVICE</b></td>
+                <td>
+                    <b>n/a</b> (1)
+                </td>
+                <td>
+                    <b></b> (1)
+                </td>
+                <td>
+                    <b>UP</b> (1) -
+                        <a href="http://172.19.0.15:8082/actuator/info" target="_blank">404a5f366469:document-service:8082</a>
+
+                </td>
+              </tr>
+              <tr>
+                <td><b>ENROLLMENT-SERVICE</b></td>
+                <td>
+                    <b>n/a</b> (1)
+                </td>
+                <td>
+                    <b></b> (1)
+                </td>
+                <td>
+                    <b>UP</b> (1) -
+                        <a href="http://172.19.0.19:8087/actuator/info" target="_blank">3868ffc4bb9b:enrollment-service:8087</a>
+
+                </td>
+              </tr>
+              <tr>
+                <td><b>PAYMENT-SERVICE</b></td>
+                <td>
+                    <b>n/a</b> (1)
+                </td>
+                <td>
+                    <b></b> (1)
+                </td>
+                <td>
+                    <b>UP</b> (1) -
+                        <a href="http://172.19.0.11:8088/actuator/info" target="_blank">033431c0463e:payment-service:8088</a>
+
+                </td>
+              </tr>
+              <tr>
+                <td><b>PROFILE-SERVICE</b></td>
+                <td>
+                    <b>n/a</b> (2)
+                </td>
+                <td>
+                    <b></b> (2)
+                </td>
+                <td>
+                    <b>UP</b> (2) -
+                        <a href="http://172.19.0.16:8081/actuator/info" target="_blank">profile-service-2:8081</a>
+,
+                        <a href="http://172.19.0.13:8081/actuator/info" target="_blank">profile-service-1:8081</a>
+
+                </td>
+              </tr>
+
+        </tbody>
+      </table>
+
+      <h1>General Info</h1>
+
+      <table id='generalInfo' class="table table-striped table-hover">
+        <thead>
+          <tr><th>Name</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+            <tr>
+              <td>total-avail-memory</td><td>75mb</td>
+            </tr>
+            <tr>
+              <td>num-of-cpus</td><td>12</td>
+            </tr>
+            <tr>
+              <td>current-memory-usage</td><td>46mb (61%)</td>
+            </tr>
+            <tr>
+              <td>server-uptime</td><td>00:02</td>
+            </tr>
+            <tr>
+              <td>registered-replicas</td><td></td>
+            </tr>
+            <tr>
+              <td>unavailable-replicas</td><td></td>
+            </tr>
+            <tr>
+              <td>available-replicas</td><td></td>
+            </tr>
+        </tbody>
+      </table>
+
+      <h1>Instance Info</h1>
+
+      <table id='instanceInfo' class="table table-striped table-hover">
+        <thead>
+          <tr><th>Name</th><th>Value</th></tr>
+        <thead>
+        <tbody>
+            <tr>
+              <td>ipAddr</td><td>172.19.0.7</td>
+            </tr>
+            <tr>
+              <td>status</td><td>UP</td>
+            </tr>
+        </tbody>
+      </table>
+    </div>
+    <script type="text/javascript" src="eureka/js/wro.js" ></script>
+  </body>
+</html>
+

@@ -1,0 +1,12 @@
+{
+  "before": {
+    "enrollments": "tr-e3a0dd01-classOk|SV001|ENROLLED|3f760a91-0295-304b-98d7-a55c0b45b9e7\ntr-e3a0dd01-course|SV001|ENROLLED|ca4084bb-bf93-3391-9919-4938a282a711\ntr-e3a0dd01-declined|SV001|PAYMENT_FAILED|abb8d901-6fbb-32db-9909-289ae3d74d5e\ntr-e3a0dd01-happy|SV001|CANCELLED|013dae52-ded7-31d7-a417-f8f00d132482\ntr-e3a0dd01-paid|SV001|ENROLLED|e64d5abf-0c77-3413-be5c-257f1a453a57\ntr-e3a0dd01-profile|SV001|ENROLLED|89d95c85-820f-3b3f-905d-3cc4f1286ce8",
+    "seats": "tr-e3a0dd01-classOk|1\ntr-e3a0dd01-course|1\ntr-e3a0dd01-declined|1\ntr-e3a0dd01-paid|1\ntr-e3a0dd01-profile|1",
+    "payments": "013dae52-ded7-31d7-a417-f8f00d132482|1500000\n3f760a91-0295-304b-98d7-a55c0b45b9e7|1500000\n89d95c85-820f-3b3f-905d-3cc4f1286ce8|1500000\nca4084bb-bf93-3391-9919-4938a282a711|1500000\ne64d5abf-0c77-3413-be5c-257f1a453a57|1500000"
+  },
+  "after": {
+    "enrollments": "tr-e3a0dd01-classOk|SV001|ENROLLED|3f760a91-0295-304b-98d7-a55c0b45b9e7\ntr-e3a0dd01-course|SV001|ENROLLED|ca4084bb-bf93-3391-9919-4938a282a711\ntr-e3a0dd01-declined|SV001|PAYMENT_FAILED|abb8d901-6fbb-32db-9909-289ae3d74d5e\ntr-e3a0dd01-happy|SV001|CANCELLED|013dae52-ded7-31d7-a417-f8f00d132482\ntr-e3a0dd01-paid|SV001|ENROLLED|e64d5abf-0c77-3413-be5c-257f1a453a57\ntr-e3a0dd01-profile|SV001|ENROLLED|89d95c85-820f-3b3f-905d-3cc4f1286ce8",
+    "seats": "tr-e3a0dd01-classOk|1\ntr-e3a0dd01-course|1\ntr-e3a0dd01-declined|1\ntr-e3a0dd01-paid|1\ntr-e3a0dd01-profile|1",
+    "payments": "013dae52-ded7-31d7-a417-f8f00d132482|1500000\n3f760a91-0295-304b-98d7-a55c0b45b9e7|1500000\n89d95c85-820f-3b3f-905d-3cc4f1286ce8|1500000\nca4084bb-bf93-3391-9919-4938a282a711|1500000\ne64d5abf-0c77-3413-be5c-257f1a453a57|1500000"
+  }
+}

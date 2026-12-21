@@ -1,0 +1,12 @@
+{
+  "result": "PASS",
+  "sample": "defense-dashboard.png",
+  "rollback": 500,
+  "created": 201,
+  "otherStudent": 403,
+  "download": 200,
+  "sourceSHA256": "AC25CF3452A98623EB3FAB85634E8467C30B69646BED58041075827F27017C09",
+  "downloadSHA256": "AC25CF3452A98623EB3FAB85634E8467C30B69646BED58041075827F27017C09",
+  "deleted": 204,
+  "afterDelete": 404
+}

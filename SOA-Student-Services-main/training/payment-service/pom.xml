@@ -1,0 +1,21 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.example.training</groupId>
+        <artifactId>training-services</artifactId>
+        <version>1.0.0</version>
+    </parent>
+    <artifactId>payment-service</artifactId>
+    <dependencies>
+        <dependency><groupId>com.example.training</groupId><artifactId>common</artifactId><version>1.0.0</version></dependency>
+    </dependencies>
+    <build>
+        <finalName>app</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

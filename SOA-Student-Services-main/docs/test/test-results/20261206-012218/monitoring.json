@@ -1,0 +1,28 @@
+{
+  "result": "PASS",
+  "prometheusTargets": [
+    {
+      "instance": "payment-service:8088",
+      "status": "up"
+    },
+    {
+      "instance": "course-service:8085",
+      "status": "up"
+    },
+    {
+      "instance": "class-service:8086",
+      "status": "up"
+    },
+    {
+      "instance": "enrollment-service:8087",
+      "status": "up"
+    }
+  ],
+  "grafanaUid": "th8-operations",
+  "grafanaPanels": [
+    "Trạng thái scrape",
+    "Yêu cầu HTTP / giây",
+    "Bộ nhớ heap JVM"
+  ],
+  "grafanaDatasource": "OK"
+}

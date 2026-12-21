@@ -1,0 +1,200 @@
+[
+  {
+    "case": "TR01 Đăng ký hợp lệ",
+    "phase": "normal",
+    "http": 200,
+    "ms": 105,
+    "response": "{\"id\":\"013dae52-ded7-31d7-a417-f8f00d132482\",\"studentId\":\"SV001\",\"courseCode\":\"JAVA-SOA\",\"classCode\":\"tr-e3a0dd01-happy\",\"tuition\":1500000,\"status\":\"ENROLLED\"}",
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "case": "TR02 Học viên không tồn tại",
+    "phase": "normal",
+    "http": 404,
+    "ms": 39,
+    "response": "{\"code\":\"PROFILE_REJECTED\"}",
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "case": "TR03 Khóa học không tồn tại",
+    "phase": "normal",
+    "http": 404,
+    "ms": 43,
+    "response": "{\"code\":\"COURSE_REJECTED\"}",
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "case": "TR04 Lớp không tồn tại",
+    "phase": "normal",
+    "http": 404,
+    "ms": 43,
+    "response": "{\"code\":\"CLASS_REJECTED\"}",
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "case": "TR05 Thiếu môn tiên quyết",
+    "phase": "normal",
+    "http": 409,
+    "ms": 33,
+    "response": "{\"code\":\"PREREQUISITE_REQUIRED\"}",
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "case": "TR06 Lớp hết chỗ",
+    "phase": "normal",
+    "http": 409,
+    "ms": 49,
+    "response": "{\"code\":\"CLASS_REJECTED\"}",
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "case": "TR07 Đăng ký lại cùng lớp",
+    "phase": "normal",
+    "http": 200,
+    "ms": 30,
+    "response": "{\"id\":\"013dae52-ded7-31d7-a417-f8f00d132482\",\"studentId\":\"SV001\",\"courseCode\":\"JAVA-SOA\",\"classCode\":\"tr-e3a0dd01-happy\",\"tuition\":1500000,\"status\":\"ENROLLED\"}",
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "case": "TR08 Hủy đăng ký đã xác nhận",
+    "phase": "normal",
+    "http": 200,
+    "ms": 43,
+    "response": "{\"id\":\"013dae52-ded7-31d7-a417-f8f00d132482\",\"studentId\":\"SV001\",\"courseCode\":\"JAVA-SOA\",\"classCode\":\"tr-e3a0dd01-happy\",\"tuition\":1500000,\"status\":\"CANCELLED\"}",
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "case": "TR09 Xác minh học viên và đăng ký",
+    "phase": "normal",
+    "http": 200,
+    "ms": 86,
+    "response": "{\"id\":\"89d95c85-820f-3b3f-905d-3cc4f1286ce8\",\"studentId\":\"SV001\",\"courseCode\":\"JAVA-SOA\",\"classCode\":\"tr-e3a0dd01-profile\",\"tuition\":1500000,\"status\":\"ENROLLED\"}",
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "case": "TR10 Student Provider trả 404",
+    "phase": "normal",
+    "http": 404,
+    "ms": 42,
+    "response": "{\"code\":\"PROFILE_REJECTED\"}",
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "case": "TR11 Course Provider trả học phí",
+    "phase": "normal",
+    "http": 200,
+    "ms": 77,
+    "response": "{\"id\":\"ca4084bb-bf93-3391-9919-4938a282a711\",\"studentId\":\"SV001\",\"courseCode\":\"JAVA-SOA\",\"classCode\":\"tr-e3a0dd01-course\",\"tuition\":1500000,\"status\":\"ENROLLED\"}",
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "case": "TR13 Class Provider giữ chỗ",
+    "phase": "normal",
+    "http": 200,
+    "ms": 68,
+    "response": "{\"id\":\"3f760a91-0295-304b-98d7-a55c0b45b9e7\",\"studentId\":\"SV001\",\"courseCode\":\"JAVA-SOA\",\"classCode\":\"tr-e3a0dd01-classOk\",\"tuition\":1500000,\"status\":\"ENROLLED\"}",
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "case": "TR14 Class Provider từ chối khi hết chỗ",
+    "phase": "normal",
+    "http": 409,
+    "ms": 66,
+    "response": "{\"code\":\"CLASS_REJECTED\"}",
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "case": "TR17 Thanh toán học phí thành công",
+    "phase": "normal",
+    "http": 200,
+    "ms": 76,
+    "response": "{\"id\":\"e64d5abf-0c77-3413-be5c-257f1a453a57\",\"studentId\":\"SV001\",\"courseCode\":\"JAVA-SOA\",\"classCode\":\"tr-e3a0dd01-paid\",\"tuition\":1500000,\"status\":\"ENROLLED\"}",
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "case": "TR18 Payment từ chối giao dịch",
+    "phase": "normal",
+    "http": 200,
+    "ms": 110,
+    "response": "{\"id\":\"abb8d901-6fbb-32db-9909-289ae3d74d5e\",\"studentId\":\"SV001\",\"courseCode\":\"JAVA-SOA\",\"classCode\":\"tr-e3a0dd01-declined\",\"tuition\":1500000,\"status\":\"PAYMENT_FAILED\"}",
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "case": "TR21 Gửi lại yêu cầu thanh toán",
+    "phase": "normal",
+    "http": 200,
+    "ms": 11,
+    "response": "{\"id\":\"e64d5abf-0c77-3413-be5c-257f1a453a57\",\"studentId\":\"SV001\",\"courseCode\":\"JAVA-SOA\",\"classCode\":\"tr-e3a0dd01-paid\",\"tuition\":1500000,\"status\":\"ENROLLED\"}",
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "case": "TR12 Dừng Course Provider",
+    "phase": "course-down",
+    "http": 503,
+    "ms": 1542,
+    "response": "{\"code\":\"COURSE_UNAVAILABLE\"}",
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "case": "TR15 Dừng Class Provider",
+    "phase": "class-down",
+    "http": 503,
+    "ms": 795,
+    "response": "{\"code\":\"CLASS_UNAVAILABLE\"}",
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "case": "TR16 Course Provider chậm",
+    "phase": "course-slow",
+    "http": 503,
+    "ms": 3144,
+    "response": "{\"code\":\"COURSE_UNAVAILABLE\"}",
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "case": "TR19 Payment chậm",
+    "phase": "payment-slow",
+    "http": 202,
+    "ms": 1662,
+    "response": "{\"id\":\"b3da5116-1aec-3a14-867f-ccc62c4f72ac\",\"studentId\":\"SV001\",\"courseCode\":\"JAVA-SOA\",\"classCode\":\"tr-e3a0dd01-delayedPay\",\"tuition\":1500000,\"status\":\"PENDING_PAYMENT\"}",
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "case": "TR20 Dừng Payment Provider",
+    "phase": "payment-down",
+    "http": 202,
+    "ms": 797,
+    "response": "{\"id\":\"747b395d-d892-3b26-8044-1752969f9cab\",\"studentId\":\"SV001\",\"courseCode\":\"JAVA-SOA\",\"classCode\":\"tr-e3a0dd01-offPay\",\"tuition\":1500000,\"status\":\"PENDING_PAYMENT\"}",
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "case": "TR22 Thanh toán sau khi Payment phục hồi",
+    "phase": "recovery",
+    "http": 200,
+    "ms": 84,
+    "response": "{\"id\":\"747b395d-d892-3b26-8044-1752969f9cab\",\"studentId\":\"SV001\",\"courseCode\":\"JAVA-SOA\",\"classCode\":\"tr-e3a0dd01-offPay\",\"tuition\":1500000,\"status\":\"ENROLLED\"}",
+    "status": "PASS",
+    "errors": []
+  }
+]

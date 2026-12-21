@@ -1,0 +1,219 @@
+(node:23792) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+Nhóm 09 · Hồ sơ và tích hợp TH1–TH6
+
+→ Đăng nhập admin
+  POST http://127.0.0.1:8080/api/v1/auth/login [200 OK, 792B, 159ms]
+  √  HTTP 200
+  √  Dữ liệu phản hồi
+
+→ Đăng nhập staff
+  POST http://127.0.0.1:8080/api/v1/auth/login [200 OK, 792B, 104ms]
+  √  HTTP 200
+  √  Dữ liệu phản hồi
+
+→ Đăng nhập student
+  POST http://127.0.0.1:8080/api/v1/auth/login [200 OK, 831B, 87ms]
+  √  HTTP 200
+  √  Dữ liệu phản hồi
+
+→ Tài khoản bị khóa
+  POST http://127.0.0.1:8080/api/v1/auth/login [401 Unauthorized, 577B, 84ms]
+  √  HTTP 401
+
+→ Sai mật khẩu
+  POST http://127.0.0.1:8080/api/v1/auth/login [401 Unauthorized, 595B, 80ms]
+  √  HTTP 401
+
+→ Chưa đăng nhập
+  GET http://127.0.0.1:8080/api/v1/profiles/SV001 [401 Unauthorized, 680B, 21ms]
+  √  HTTP 401
+
+→ JWT mẫu hết hạn
+  POST http://127.0.0.1:8080/api/v1/auth/demo-expired-token [200 OK, 874B, 22ms]
+  √  HTTP 200
+
+→ Từ chối JWT hết hạn
+  GET http://127.0.0.1:8080/api/v1/profiles/SV001 [401 Unauthorized, 670B, 36ms]
+  √  HTTP 401
+
+→ Học viên xem chính mình
+  GET http://127.0.0.1:8080/api/v1/profiles/SV001 [200 OK, 780B, 31ms]
+  √  HTTP 200
+  √  Dữ liệu phản hồi
+
+→ Từ chối xem chéo
+  GET http://127.0.0.1:8080/api/v1/profiles/SV002 [403 Forbidden, 675B, 38ms]
+  √  HTTP 403
+
+→ Giới hạn danh sách theo chủ hồ sơ
+  GET http://127.0.0.1:8080/api/v1/profiles?name=SV002 [200 OK, 545B, 58ms]
+  √  HTTP 200
+  √  Dữ liệu phản hồi
+
+→ Giới hạn phân trang
+  GET http://127.0.0.1:8080/api/v1/profiles?size=101 [400 Bad Request, 624B, 28ms]
+  √  HTTP 400
+
+→ Hồ sơ không tồn tại
+  GET http://127.0.0.1:8080/api/v1/profiles/DEF1797704335758 [404 Not Found, 685B, 82ms]
+  √  HTTP 404
+
+→ Kiểm tra email
+  POST http://127.0.0.1:8080/api/v1/profiles [400 Bad Request, 623B, 42ms]
+  √  HTTP 400
+
+→ Kiểm tra phone
+  POST http://127.0.0.1:8080/api/v1/profiles [400 Bad Request, 639B, 32ms]
+  √  HTTP 400
+
+→ Kiểm tra dateOfBirth
+  POST http://127.0.0.1:8080/api/v1/profiles [400 Bad Request, 638B, 30ms]
+  √  HTTP 400
+
+→ Học viên không được tạo hồ sơ
+  POST http://127.0.0.1:8080/api/v1/profiles [403 Forbidden, 616B, 27ms]
+  √  HTTP 403
+
+→ Cán bộ không tự duyệt khi tạo
+  POST http://127.0.0.1:8080/api/v1/profiles [403 Forbidden, 672B, 42ms]
+  √  HTTP 403
+
+→ Tạo hồ sơ
+  POST http://127.0.0.1:8080/api/v1/profiles [201 Created, 785B, 38ms]
+  √  HTTP 201
+  √  Dữ liệu phản hồi
+
+→ Mã trùng
+  POST http://127.0.0.1:8080/api/v1/profiles [409 Conflict, 660B, 33ms]
+  √  HTTP 409
+
+→ Sửa toàn bộ
+  PUT http://127.0.0.1:8080/api/v1/profiles/DEF1797704335758 [200 OK, 790B, 32ms]
+  √  HTTP 200
+  √  Dữ liệu phản hồi
+
+→ Sửa một trường
+  PATCH http://127.0.0.1:8080/api/v1/profiles/DEF1797704335758 [200 OK, 797B, 63ms]
+  √  HTTP 200
+  √  Dữ liệu phản hồi
+
+→ Chặn đổi trạng thái bằng PUT
+  PUT http://127.0.0.1:8080/api/v1/profiles/DEF1797704335758 [403 Forbidden, 689B, 26ms]
+  √  HTTP 403
+
+→ Chặn đổi trạng thái bằng PATCH
+  PATCH http://127.0.0.1:8080/api/v1/profiles/DEF1797704335758 [403 Forbidden, 689B, 26ms]
+  √  HTTP 403
+
+→ Chặn cán bộ duyệt
+  PUT http://127.0.0.1:8080/api/v1/profiles/DEF1797704335758/approve [403 Forbidden, 641B, 24ms]
+  √  HTTP 403
+
+→ Quản trị duyệt
+  PUT http://127.0.0.1:8080/api/v1/profiles/DEF1797704335758/approve [200 OK, 796B, 37ms]
+  √  HTTP 200
+  √  Dữ liệu phản hồi
+
+→ Tìm mã và lọc
+  GET http://127.0.0.1:8080/api/v1/profiles?name=DEF1797704335758&gender=OTHER&status=ACTIVE&major=SOA [200 OK, 859B, 27ms]
+  √  HTTP 200
+  √  Dữ liệu phản hồi
+
+→ Phân trang
+  GET http://127.0.0.1:8080/api/v1/profiles?page=1&size=1 [200 OK, 845B, 49ms]
+  √  HTTP 200
+  √  Dữ liệu phản hồi
+
+→ Sắp xếp giảm dần
+  GET http://127.0.0.1:8080/api/v1/profiles?name=SV00&sort=studentId,desc [200 OK, 1.45kB, 33ms]
+  √  HTTP 200
+  √  Dữ liệu phản hồi
+
+→ Hợp đồng v2
+  GET http://127.0.0.1:8080/api/v1/profiles/v2/DEF1797704335758 [200 OK, 647B, 34ms]
+  √  HTTP 200
+  √  Dữ liệu phản hồi
+
+→ Không nộp thay sinh viên khác
+  POST http://127.0.0.1:8080/api/v1/documents/SV002?docType=DEF1797704335758&docUrl=https://example.org/test.pdf [403 Forbidden, 610B, 27ms]
+  √  HTTP 403
+
+→ Provider không tìm thấy hồ sơ
+  POST http://127.0.0.1:8080/api/v1/documents/NOTFOUND000?docType=DEF1797704335758&docUrl=https://example.org/test.pdf [404 Not Found, 625B, 40ms]
+  √  HTTP 404
+
+→ Bắt buộc HTTPS
+  POST http://127.0.0.1:8080/api/v1/documents/SV001?docType=DEF1797704335758&docUrl=http://example.org/test.pdf [400 Bad Request, 569B, 19ms]
+  √  HTTP 400
+
+→ Timeout Profile
+  POST http://127.0.0.1:8080/api/v1/documents/SV001?docType=DEF1797704335758&docUrl=https://example.org/test.pdf&simulateDelay=true [503 Service Unavailable, 573B, 2s]
+  √  HTTP 503
+  √  Giới hạn chờ Profile
+
+→ Rollback Document
+  POST http://127.0.0.1:8080/api/v1/documents/SV001?docType=DEF1797704335758&docUrl=https://example.org/test.pdf&simulateRollback=true [500 Internal Server Error, 558B, 94ms]
+  √  HTTP 500
+
+→ Kiểm tra sau rollback
+  GET http://127.0.0.1:8080/api/v1/documents?studentId=SV001 [200 OK, 1.05kB, 74ms]
+  √  HTTP 200
+  √  Dữ liệu phản hồi
+
+→ Nộp tài liệu
+  POST http://127.0.0.1:8080/api/v1/documents/SV001?docType=DEF1797704335758&docUrl=https://example.org/test.pdf [201 Created, 758B, 50ms]
+  √  HTTP 201
+  √  Dữ liệu phản hồi
+
+→ Cán bộ xác minh
+  PUT http://127.0.0.1:8080/api/v1/documents/13/verify [200 OK, 751B, 46ms]
+  √  HTTP 200
+  √  Dữ liệu phản hồi
+
+→ Bảo vệ tài liệu đã duyệt
+  DELETE http://127.0.0.1:8080/api/v1/documents/13 [400 Bad Request, 637B, 105ms]
+  √  HTTP 400
+
+→ Dọn tài liệu thử
+  DELETE http://127.0.0.1:8080/api/v1/documents/13 [204 No Content, 427B, 36ms]
+  √  HTTP 204
+
+→ Dọn hồ sơ thử
+  DELETE http://127.0.0.1:8080/api/v1/profiles/DEF1797704335758 [204 No Content, 427B, 35ms]
+  √  HTTP 204
+
+→ Kiểm tra xóa
+  GET http://127.0.0.1:8080/api/v1/profiles/DEF1797704335758 [404 Not Found, 685B, 22ms]
+  √  HTTP 404
+
+→ Nhật ký giới hạn vai trò
+  GET http://127.0.0.1:8080/api/v1/audits [403 Forbidden, 480B, 42ms]
+  √  HTTP 403
+
+→ Sự kiện Profile qua RabbitMQ
+  GET http://127.0.0.1:8080/api/v1/audits?limit=100 [200 OK, 22.39kB, 45ms]
+  √  HTTP 200
+  √  Dữ liệu phản hồi
+
+┌─────────────────────────┬──────────────────┬──────────────────┐
+│                         │         executed │           failed │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              iterations │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│                requests │               44 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│            test-scripts │               44 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│      prerequest-scripts │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              assertions │               62 │                0 │
+├─────────────────────────┴──────────────────┴──────────────────┤
+│ total run duration: 7.4s                                      │
+├───────────────────────────────────────────────────────────────┤
+│ total data received: 31.7kB (approx)                          │
+├───────────────────────────────────────────────────────────────┤
+│ average response time: 92ms [min: 19ms, max: 2s, s.d.: 296ms] │
+└───────────────────────────────────────────────────────────────┘

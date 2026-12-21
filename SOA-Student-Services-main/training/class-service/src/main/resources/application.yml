@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: class-service
+  config:
+    import: classpath:training-defaults.yml

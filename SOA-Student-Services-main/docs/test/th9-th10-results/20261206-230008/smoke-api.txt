@@ -1,0 +1,73 @@
+(node:14160) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+SOA TH9–TH10 · Training
+
+□ Smoke API
+└ Đăng nhập sinh viên
+  POST http://127.0.0.1:8080/api/v1/auth/login [200 OK, 831B, 414ms]
+  √  HTTP 200
+  √  Correlation header
+
+└ Danh mục khóa học
+  GET http://127.0.0.1:8080/api/v1/courses [200 OK, 460B, 24ms]
+  √  HTTP 200
+  √  Có khóa học JAVA-SOA
+
+└ Danh mục lớp
+  GET http://127.0.0.1:8080/api/v1/classes [200 OK, 2.62kB, 381ms]
+  √  HTTP 200
+  √  Có số chỗ
+
+└ Ghi danh hợp lệ
+  POST http://127.0.0.1:8080/api/v1/enrollments [200 OK, 457B, 15ms]
+  √  HTTP 200
+  √  Đã ghi danh
+  √  Correlation header
+
+└ Gửi lại giữ nguyên ID
+  POST http://127.0.0.1:8080/api/v1/enrollments [200 OK, 457B, 17ms]
+  √  HTTP 200
+  √  Không tạo ID khác
+
+└ Tra cứu đăng ký
+  GET http://127.0.0.1:8080/api/v1/enrollments/db9823cb-f509-383d-8f7e-d66411124924 [200 OK, 450B, 15ms]
+  √  HTTP 200
+  √  Đúng hồ sơ
+
+└ Thiếu JWT
+  POST http://127.0.0.1:8080/api/v1/enrollments [401 Unauthorized, 344B, 27ms]
+  √  HTTP 401
+
+└ Sai chủ hồ sơ
+  POST http://127.0.0.1:8080/api/v1/enrollments [403 Forbidden, 347B, 13ms]
+  √  HTTP 403
+
+└ Mã học viên sai định dạng
+  POST http://127.0.0.1:8080/api/v1/enrollments [400 Bad Request, 318B, 35ms]
+  √  HTTP 400
+
+└ Mã ghi danh không tồn tại
+  GET http://127.0.0.1:8080/api/v1/enrollments/00000000-0000-0000-0000-000000000001 [404 Not Found, 347B, 13ms]
+  √  HTTP 404
+
+┌─────────────────────────┬────────────────────┬───────────────────┐
+│                         │           executed │            failed │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│              iterations │                  1 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│                requests │                 10 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│            test-scripts │                 10 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│      prerequest-scripts │                  0 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│              assertions │                 17 │                 0 │
+├─────────────────────────┴────────────────────┴───────────────────┤
+│ total run duration: 1627ms                                       │
+├──────────────────────────────────────────────────────────────────┤
+│ total data received: 3.39kB (approx)                             │
+├──────────────────────────────────────────────────────────────────┤
+│ average response time: 95ms [min: 13ms, max: 414ms, s.d.: 151ms] │
+└──────────────────────────────────────────────────────────────────┘

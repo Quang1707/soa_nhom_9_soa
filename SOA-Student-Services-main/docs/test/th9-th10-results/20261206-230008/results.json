@@ -1,0 +1,58 @@
+[
+  {
+    "id": "MON01",
+    "scenario": "Probes and protected metrics",
+    "status": "PASS",
+    "seconds": 0.28,
+    "detail": "Four services report UP for both probes; metrics require ops key; env returns 404."
+  },
+  {
+    "id": "API01",
+    "scenario": "Happy path, idempotency and correlation across five services",
+    "status": "PASS",
+    "seconds": 7.65,
+    "detail": "HTTP 200, id=eb080eb4-bbac-3ed1-bfe3-be2400c6be77, one reservation and payment; correlation propagated via HTTP and RabbitMQ."
+  },
+  {
+    "id": "API02",
+    "scenario": "Validation, 404 business rejection and generated trace",
+    "status": "PASS",
+    "seconds": 1.09,
+    "detail": "HTTP 401, 400, 404 observed; rejected requests added no enrollment or reservation; invalid trace replaced."
+  },
+  {
+    "id": "COM01",
+    "scenario": "Course read deadline and single retry",
+    "status": "PASS",
+    "seconds": 4.33,
+    "detail": "HTTP 503 after 3126.9ms, logged two timed-out GET attempts, no enrollment or seat changed."
+  },
+  {
+    "id": "COM02",
+    "scenario": "Payment timeout, breaker opening and recovery",
+    "status": "PASS",
+    "seconds": 15.81,
+    "detail": "HTTP 202 after 1619.6ms; OPEN request 27ms; CLOSED after one confirmed receipt."
+  },
+  {
+    "id": "DATA01",
+    "scenario": "Concurrent requests for the final seat",
+    "status": "PASS",
+    "seconds": 0.65,
+    "detail": "Parallel requests returned 200 and 409; class DB and enrollment DB each contain one matching row."
+  },
+  {
+    "id": "MON02",
+    "scenario": "DB fault differentiates liveness and readiness",
+    "status": "PASS",
+    "seconds": 3.3,
+    "detail": "During DB outage: liveness 200, readiness 503. After recovery: readiness 200 and existing record still ENROLLED."
+  },
+  {
+    "id": "PERF01",
+    "scenario": "Measure baseline latency and validate provider counters",
+    "status": "PASS",
+    "seconds": 0.75,
+    "detail": "30 HTTP 200 requests; p50=18.8ms p95=31.6ms; verified course timeout counter."
+  }
+]

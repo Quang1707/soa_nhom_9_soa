@@ -1,0 +1,2 @@
+NAME                           IMAGE                        COMMAND                  SERVICE         CREATED         STATUS                       PORTS
+th9-10-proof-class-service-1   th9-10-proof-class-service   "java -XX:MaxRAMPerc…"   class-service   4 minutes ago   Exited (137) 6 seconds ago

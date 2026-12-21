@@ -1,0 +1,2 @@
+enrollment-service-1  | 2026-12-06T16:00:45.797Z  WARN [correlationId=lab-63f2f14d-course] 1 --- [enrollment-service] [nio-8087-exec-7] c.e.t.enrollmentapp.ProviderPolicy       : provider=COURSE outcome=TIMEOUT attempt=1 durationMs=1503
+enrollment-service-1  | 2026-12-06T16:00:47.382Z  WARN [correlationId=lab-63f2f14d-course] 1 --- [enrollment-service] [nio-8087-exec-7] c.e.t.enrollmentapp.ProviderPolicy       : provider=COURSE outcome=TIMEOUT attempt=2 durationMs=1504

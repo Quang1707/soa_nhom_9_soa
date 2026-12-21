@@ -1,0 +1,20 @@
+CONTAINER                                   REPOSITORY          TAG                   PLATFORM            IMAGE ID            SIZE                CREATED
+th9-10-proof-api-gateway-1                  <none>              <none>                unknown             7eec679938a8        0B                  N/A
+th9-10-proof-audit-notification-service-1   <none>              <none>                unknown             f4bcf3bb8f78        0B                  N/A
+th9-10-proof-class-db-1                     postgres            15-alpine             linux/amd64         54e0dd8e8cdd        416MB               6 weeks ago
+th9-10-proof-class-service-1                <none>              <none>                unknown             6357cf0263e6        0B                  N/A
+th9-10-proof-course-db-1                    postgres            15-alpine             linux/amd64         54e0dd8e8cdd        416MB               6 weeks ago
+th9-10-proof-course-service-1               <none>              <none>                unknown             f18eb5404057        0B                  N/A
+th9-10-proof-discovery-server-1             <none>              <none>                unknown             0c7adfe570c0        0B                  N/A
+th9-10-proof-document-service-1             <none>              <none>                unknown             d210ba906461        0B                  N/A
+th9-10-proof-enrollment-db-1                postgres            15-alpine             linux/amd64         54e0dd8e8cdd        416MB               6 weeks ago
+th9-10-proof-enrollment-service-1           <none>              <none>                unknown             30d36572f004        0B                  N/A
+th9-10-proof-frontend-1                     <none>              <none>                unknown             81bbac103081        0B                  N/A
+th9-10-proof-grafana-1                      grafana/grafana     12.4.16               linux/amd64         982fa6bf18cc        1.19GB              12 days ago
+th9-10-proof-payment-db-1                   postgres            15-alpine             linux/amd64         54e0dd8e8cdd        416MB               6 weeks ago
+th9-10-proof-payment-service-1              <none>              <none>                unknown             b634278214ac        0B                  N/A
+th9-10-proof-postgres-1                     postgres            15-alpine             linux/amd64         54e0dd8e8cdd        416MB               6 weeks ago
+th9-10-proof-profile-service-1              <none>              <none>                unknown             1a6c8f4ac7e8        0B                  N/A
+th9-10-proof-profile-service-2-1            <none>              <none>                unknown             a1a9d356c434        0B                  N/A
+th9-10-proof-prometheus-1                   prom/prometheus     v3.5.5                linux/amd64         332c2f43e7e3        427MB               5 months ago
+th9-10-proof-rabbitmq-1                     rabbitmq            3-management-alpine   linux/amd64         606d8c0d6b3c        275MB               12 months ago

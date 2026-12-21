@@ -1,0 +1,2 @@
+NAME                             IMAGE                          COMMAND                  SERVICE           CREATED         STATUS                  PORTS
+th9-10-proof-payment-service-1   th9-10-proof-payment-service   "java -XX:MaxRAMPerc…"   payment-service   4 minutes ago   Up 4 minutes (Paused)   127.0.0.1:8088->8088/tcp

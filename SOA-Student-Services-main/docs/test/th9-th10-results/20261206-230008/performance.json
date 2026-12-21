@@ -1,0 +1,8 @@
+{
+  "p95Ms": 31.6,
+  "model": "sequential loopback smoke test",
+  "route": "/api/v1/courses",
+  "p50Ms": 18.8,
+  "samples": 30,
+  "maxMs": 118.3
+}

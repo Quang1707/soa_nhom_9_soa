@@ -1,0 +1,2 @@
+NAME                             IMAGE                                                                     COMMAND                  SERVICE           CREATED       STATUS                   PORTS
+th9-10-proof-payment-service-1   sha256:8e9f3f5e3e34d33d1140cbf5938bf14566d92fc9093753828aa305b08cd03744   "java -XX:MaxRAMPerc…"   payment-service   13 days ago   Up 10 minutes (Paused)   127.0.0.1:8088->8088/tcp

@@ -1,0 +1,1204 @@
+{
+  "info": {
+    "name": "Nhóm 09 · Hồ sơ và tích hợp TH1–TH6",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8080"
+    },
+    {
+      "key": "password",
+      "value": "DemoPassword123!"
+    }
+  ],
+  "item": [
+    {
+      "name": "Đăng nhập admin",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"admin01\", \"password\": \"{{password}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Dữ liệu phản hồi', () => { const data = pm.response.json(); pm.expect(data.role).to.eql('ADMIN'); });",
+              "pm.collectionVariables.set('admin',pm.response.json().accessToken);"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set('sid', 'DEF' + Date.now());"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Đăng nhập staff",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"staff01\", \"password\": \"{{password}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Dữ liệu phản hồi', () => { const data = pm.response.json(); pm.expect(data.role).to.eql('STAFF'); });",
+              "pm.collectionVariables.set('staff',pm.response.json().accessToken);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Đăng nhập student",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"student01\", \"password\": \"{{password}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Dữ liệu phản hồi', () => { const data = pm.response.json(); pm.expect(data.role).to.eql('STUDENT'); });",
+              "pm.collectionVariables.set('student',pm.response.json().accessToken);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tài khoản bị khóa",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"locked01\", \"password\": \"{{password}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sai mật khẩu",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"student01\", \"password\": \"invalid\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Chưa đăng nhập",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/profiles/SV001",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "JWT mẫu hết hạn",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/auth/demo-expired-token",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set('expired',pm.response.json().accessToken);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Từ chối JWT hết hạn",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/profiles/SV001",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{expired}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Học viên xem chính mình",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/profiles/SV001",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{student}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Dữ liệu phản hồi', () => { const data = pm.response.json(); pm.expect(data.studentId).to.eql('SV001'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Từ chối xem chéo",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/profiles/SV002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{student}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 403', () => pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Giới hạn danh sách theo chủ hồ sơ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/profiles?name=SV002",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{student}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Dữ liệu phản hồi', () => { const data = pm.response.json(); pm.expect(data.totalElements).to.eql(0); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Giới hạn phân trang",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/profiles?size=101",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{student}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Hồ sơ không tồn tại",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/profiles/{{sid}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404', () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Kiểm tra email",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/profiles",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"studentId\": \"{{sid}}\", \"fullName\": \"Sinh Viên Demo\", \"phone\": \"0912345678\", \"email\": \"invalid\", \"major\": \"SOA\", \"dateOfBirth\": \"2003-05-12\", \"gender\": \"OTHER\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Kiểm tra phone",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/profiles",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"studentId\": \"{{sid}}\", \"fullName\": \"Sinh Viên Demo\", \"phone\": \"123\", \"email\": \"{{sid}}@example.org\", \"major\": \"SOA\", \"dateOfBirth\": \"2003-05-12\", \"gender\": \"OTHER\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Kiểm tra dateOfBirth",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/profiles",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"studentId\": \"{{sid}}\", \"fullName\": \"Sinh Viên Demo\", \"phone\": \"0912345678\", \"email\": \"{{sid}}@example.org\", \"major\": \"SOA\", \"dateOfBirth\": \"2099-01-01\", \"gender\": \"OTHER\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Học viên không được tạo hồ sơ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/profiles",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{student}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"studentId\": \"{{sid}}\", \"fullName\": \"Sinh Viên Demo\", \"phone\": \"0912345678\", \"email\": \"{{sid}}@example.org\", \"major\": \"SOA\", \"dateOfBirth\": \"2003-05-12\", \"gender\": \"OTHER\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 403', () => pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cán bộ không tự duyệt khi tạo",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/profiles",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"studentId\": \"{{sid}}\", \"fullName\": \"Sinh Viên Demo\", \"phone\": \"0912345678\", \"email\": \"{{sid}}@example.org\", \"major\": \"SOA\", \"dateOfBirth\": \"2003-05-12\", \"gender\": \"OTHER\", \"status\": \"ACTIVE\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 403', () => pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tạo hồ sơ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/profiles",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"studentId\": \"{{sid}}\", \"fullName\": \"Sinh Viên Demo\", \"phone\": \"0912345678\", \"email\": \"{{sid}}@example.org\", \"major\": \"SOA\", \"dateOfBirth\": \"2003-05-12\", \"gender\": \"OTHER\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+              "pm.test('Dữ liệu phản hồi', () => { const data = pm.response.json(); pm.expect(data.status).to.eql('PENDING'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mã trùng",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/profiles",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"studentId\": \"{{sid}}\", \"fullName\": \"Sinh Viên Demo\", \"phone\": \"0912345678\", \"email\": \"{{sid}}@example.org\", \"major\": \"SOA\", \"dateOfBirth\": \"2003-05-12\", \"gender\": \"OTHER\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 409', () => pm.response.to.have.status(409));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sửa toàn bộ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/v1/profiles/{{sid}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"studentId\": \"{{sid}}\", \"fullName\": \"Sinh Viên Demo\", \"phone\": \"0912345678\", \"email\": \"{{sid}}@example.org\", \"major\": \"Kiểm thử SOA\", \"dateOfBirth\": \"2003-05-12\", \"gender\": \"OTHER\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Dữ liệu phản hồi', () => { const data = pm.response.json(); pm.expect(data.major).to.eql('Kiểm thử SOA'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sửa một trường",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/v1/profiles/{{sid}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"address\": \"Hà Nội\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Dữ liệu phản hồi', () => { const data = pm.response.json(); pm.expect(data.address).to.eql('Hà Nội'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Chặn đổi trạng thái bằng PUT",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/v1/profiles/{{sid}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"studentId\": \"{{sid}}\", \"fullName\": \"Sinh Viên Demo\", \"phone\": \"0912345678\", \"email\": \"{{sid}}@example.org\", \"major\": \"SOA\", \"dateOfBirth\": \"2003-05-12\", \"gender\": \"OTHER\", \"status\": \"ACTIVE\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 403', () => pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Chặn đổi trạng thái bằng PATCH",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/v1/profiles/{{sid}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\": \"ACTIVE\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 403', () => pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Chặn cán bộ duyệt",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/v1/profiles/{{sid}}/approve",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 403', () => pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Quản trị duyệt",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/v1/profiles/{{sid}}/approve",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Dữ liệu phản hồi', () => { const data = pm.response.json(); pm.expect(data.status).to.eql('ACTIVE'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tìm mã và lọc",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/profiles?name={{sid}}&gender=OTHER&status=ACTIVE&major=SOA",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Dữ liệu phản hồi', () => { const data = pm.response.json(); pm.expect(data.totalElements).to.eql(1);pm.expect(data.content[0].studentId).to.eql(pm.collectionVariables.get('sid')); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Phân trang",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/profiles?page=1&size=1",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Dữ liệu phản hồi', () => { const data = pm.response.json(); pm.expect(data.page).to.eql(1);pm.expect(data.content.length).to.eql(1); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sắp xếp giảm dần",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/profiles?name=SV00&sort=studentId,desc",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Dữ liệu phản hồi', () => { const data = pm.response.json(); const ids=data.content.map(v=>v.studentId);pm.expect(ids.length).to.be.above(1);pm.expect(ids).to.eql([...ids].sort().reverse()); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Hợp đồng v2",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/profiles/v2/{{sid}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Dữ liệu phản hồi', () => { const data = pm.response.json(); pm.expect(data.name).to.have.property('lastName'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Không nộp thay sinh viên khác",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/documents/SV002?docType={{sid}}&docUrl=https://example.org/test.pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{student}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 403', () => pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Provider không tìm thấy hồ sơ",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/documents/NOTFOUND000?docType={{sid}}&docUrl=https://example.org/test.pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404', () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bắt buộc HTTPS",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/documents/SV001?docType={{sid}}&docUrl=http://example.org/test.pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Timeout Profile",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/documents/SV001?docType={{sid}}&docUrl=https://example.org/test.pdf&simulateDelay=true",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 503', () => pm.response.to.have.status(503));",
+              "pm.test('Giới hạn chờ Profile', () => pm.expect(pm.response.responseTime).to.be.within(1500, 4700));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rollback Document",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/documents/SV001?docType={{sid}}&docUrl=https://example.org/test.pdf&simulateRollback=true",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 500', () => pm.response.to.have.status(500));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Kiểm tra sau rollback",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/documents?studentId=SV001",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Dữ liệu phản hồi', () => { const data = pm.response.json(); pm.expect(data.some(d=>d.docType===pm.collectionVariables.get('sid'))).to.eql(false); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Nộp tài liệu",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/documents/SV001?docType={{sid}}&docUrl=https://example.org/test.pdf",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{student}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+              "pm.test('Dữ liệu phản hồi', () => { const data = pm.response.json(); pm.expect(data.studentName).to.be.a('string').and.not.empty; });",
+              "pm.collectionVariables.set('doc',pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cán bộ xác minh",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/v1/documents/{{doc}}/verify",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Dữ liệu phản hồi', () => { const data = pm.response.json(); pm.expect(data.docStatus).to.eql('VERIFIED'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bảo vệ tài liệu đã duyệt",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/v1/documents/{{doc}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{student}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dọn tài liệu thử",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/v1/documents/{{doc}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 204', () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dọn hồ sơ thử",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/v1/profiles/{{sid}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 204', () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Kiểm tra xóa",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/profiles/{{sid}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404', () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Nhật ký giới hạn vai trò",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/audits",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{student}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 403', () => pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sự kiện Profile qua RabbitMQ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/audits?limit=100",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Dữ liệu phản hồi', () => { const data = pm.response.json(); pm.expect(data.some(e=>e.studentId===pm.collectionVariables.get('sid') && e.action==='PROFILE_CREATED')).to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

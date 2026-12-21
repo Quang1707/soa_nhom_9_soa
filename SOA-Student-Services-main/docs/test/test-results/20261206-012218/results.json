@@ -1,0 +1,86 @@
+[
+  {
+    "id": "TC01/DEP01",
+    "scenario": "Compose startup and Eureka registrations",
+    "result": "PASS",
+    "seconds": 104.8,
+    "evidence": "See compose-ps.txt, images.txt and eureka.json."
+  },
+  {
+    "id": "DEP02",
+    "scenario": "Service health and frontend",
+    "result": "PASS",
+    "seconds": 0.5,
+    "evidence": "10 service endpoints UP, frontend and same-origin proxy HTTP 200."
+  },
+  {
+    "id": "TC02",
+    "scenario": "Complete enrollment via Gateway and verify idempotency",
+    "result": "PASS",
+    "seconds": 6.9,
+    "evidence": "HTTP 200 ENROLLED id=db9823cb-f509-383d-8f7e-d66411124924; one seat, payment and audit event after replay."
+  },
+  {
+    "id": "AUTH01",
+    "scenario": "Authorization and class capacity",
+    "result": "PASS",
+    "seconds": 0.2,
+    "evidence": "HTTP 401 and 403 enforced; class at capacity returned HTTP 409."
+  },
+  {
+    "id": "TC03",
+    "scenario": "Profile outage",
+    "result": "PASS",
+    "seconds": 49.4,
+    "evidence": "HTTP 503 PROFILE_UNAVAILABLE; zero new enrollment rows; seat count unchanged; provider recovered."
+  },
+  {
+    "id": "TC03b",
+    "scenario": "Course outage",
+    "result": "PASS",
+    "seconds": 12.5,
+    "evidence": "HTTP 503 COURSE_UNAVAILABLE; zero new enrollment rows; seat count unchanged; provider recovered."
+  },
+  {
+    "id": "TC04/DEP03",
+    "scenario": "Class outage",
+    "result": "PASS",
+    "seconds": 12.7,
+    "evidence": "HTTP 503 CLASS_UNAVAILABLE; zero new enrollment rows; seat count unchanged; provider recovered."
+  },
+  {
+    "id": "TC05/TC07/DEP04",
+    "scenario": "Payment outage and recovery",
+    "result": "PASS",
+    "seconds": 34.6,
+    "evidence": "HTTP 202 PENDING_PAYMENT -> HTTP 200 ENROLLED after retry; id=f8ae0f73-aec1-39b3-a290-c9eaa5fc6101; one payment."
+  },
+  {
+    "id": "TC06",
+    "scenario": "Notification consumer outage and durable event",
+    "result": "PASS",
+    "seconds": 5.7,
+    "evidence": "Enrollment remained ENROLLED; audit consumed event=055b75b5-60f0-3568-bf7f-97ca8225ce10 after restart."
+  },
+  {
+    "id": "TC08/DEP05",
+    "scenario": "Enrollment service and database persistence",
+    "result": "PASS",
+    "seconds": 12.3,
+    "evidence": "Original enrollment, student profile and payment remained readable after database restarts."
+  },
+  {
+    "id": "DEP06",
+    "scenario": "Recreate all containers while keeping named volumes",
+    "result": "PASS",
+    "seconds": 102.3,
+    "evidence": "Eureka restored; enrollment, profile, payment and reservation survived container recreation."
+  },
+  {
+    "id": "BONUS01",
+    "scenario": "Backup and restore into a separate database",
+    "result": "PASS",
+    "seconds": 1.6,
+    "evidence": "pg_dump and pg_restore succeeded; the restored copy contained the known ENROLLED record."
+  }
+]

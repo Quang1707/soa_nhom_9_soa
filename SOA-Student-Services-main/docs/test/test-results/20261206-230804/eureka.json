@@ -1,0 +1,76 @@
+[
+  {
+    "name": "ENROLLMENT-SERVICE",
+    "instanceIds": [
+      "758468817d72:enrollment-service:8087"
+    ],
+    "statuses": [
+      "UP"
+    ]
+  },
+  {
+    "name": "API-GATEWAY",
+    "instanceIds": [
+      "4430eb9b8924:api-gateway:8080"
+    ],
+    "statuses": [
+      "UP"
+    ]
+  },
+  {
+    "name": "PAYMENT-SERVICE",
+    "instanceIds": [
+      "1ec6c911e6d0:payment-service:8088"
+    ],
+    "statuses": [
+      "UP"
+    ]
+  },
+  {
+    "name": "PROFILE-SERVICE",
+    "instanceIds": [
+      "profile-service-2:8081",
+      "profile-service-1:8081"
+    ],
+    "statuses": [
+      "UP",
+      "UP"
+    ]
+  },
+  {
+    "name": "CLASS-SERVICE",
+    "instanceIds": [
+      "6927b340bec4:class-service:8086"
+    ],
+    "statuses": [
+      "UP"
+    ]
+  },
+  {
+    "name": "COURSE-SERVICE",
+    "instanceIds": [
+      "583828d3c1f6:course-service:8085"
+    ],
+    "statuses": [
+      "UP"
+    ]
+  },
+  {
+    "name": "DOCUMENT-SERVICE",
+    "instanceIds": [
+      "a5b8f317c403:document-service:8082"
+    ],
+    "statuses": [
+      "UP"
+    ]
+  },
+  {
+    "name": "AUDIT-NOTIFICATION-SERVICE",
+    "instanceIds": [
+      "audit-notification-service:audit-notification-service:8083"
+    ],
+    "statuses": [
+      "UP"
+    ]
+  }
+]

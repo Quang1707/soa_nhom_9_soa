@@ -1,0 +1,59 @@
+x-metrics: &metrics
+  MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: health,info,metrics,prometheus
+
+services:
+  course-service:
+    environment:
+      <<: *metrics
+  class-service:
+    environment:
+      <<: *metrics
+  enrollment-service:
+    environment:
+      <<: *metrics
+      SPRING_APPLICATION_JSON: '{"management":{"metrics":{"distribution":{"percentiles-histogram":{"training.provider.duration":true}}}}}'
+  payment-service:
+    environment:
+      <<: *metrics
+
+  prometheus:
+    image: prom/prometheus:v3.5.5
+    restart: unless-stopped
+    mem_limit: 256m
+    ports: ["127.0.0.1:9090:9090"]
+    networks: [student-network]
+    command: [--config.file=/etc/prometheus/prometheus.yml, --storage.tsdb.path=/prometheus, --storage.tsdb.retention.time=7d]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:9090/-/ready"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/training-alerts.yml:/etc/prometheus/training-alerts.yml:ro
+      - prometheus_data:/prometheus
+
+  grafana:
+    image: grafana/grafana:12.4.16
+    restart: unless-stopped
+    mem_limit: 256m
+    ports: ["127.0.0.1:3001:3000"]
+    networks: [student-network]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Run scripts/configure-local-secrets.ps1}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/api/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 20s
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/etc/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
+
+volumes:
+  prometheus_data:
+  grafana_data:
